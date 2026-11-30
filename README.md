@@ -33,6 +33,14 @@ Tinggi total pagar 1,8 m = sloof 0,20 + panel 1,35 + balok atas 0,15 + topi 0,10
 (pondasi 0,45 m tertanam). Kerangka versi ini DITAMBAH balok atas cor 12×15 dibanding
 desain awal, supaya ujung kolom terikat dan tidak goyang.
 
+## Halaman animasi proses (`proses.html`)
+
+Animasi 3D proses pembuatan 1 bidang pagar oleh 2 pekerja animasi, 9 tahap berurutan
+(gali pondasi → batu pondasi → tulangan + cor sloof → cor kolom → bentang kawat ram →
+tempel panel kain–semen → lapis penguat + plester → balok atas + topi → selesai),
+lengkap dengan takaran di keterangan tiap tahap. Ada tombol putar/jeda, kecepatan
+0,5–4×, chip untuk loncat ke tahap tertentu, dan opsi kamera berputar pelan.
+
 ## Cara membuka
 
 Buka `index.html` di browser (butuh internet untuk library Three.js dari CDN),
