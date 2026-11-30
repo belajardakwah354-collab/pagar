@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Animasi 3D Proses Pembuatan Pagar — Dari Galian Sampai Jadi</title>
+<title>Animasi 3D Proses Pembuatan Pagar DETAIL — 3 Menit, 12 Bab</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
   html,body{width:100%;height:100%;overflow:hidden;background:#0e1620}
   #app{position:fixed;inset:0}
   canvas{display:block}
-  .panel{position:fixed;top:12px;left:12px;width:296px;max-height:calc(100vh - 24px);overflow-y:auto;
+  .panel{position:fixed;top:12px;left:12px;width:292px;max-height:calc(100vh - 24px);overflow-y:auto;
     background:rgba(13,24,38,.92);color:#eaf2f8;border-radius:14px;padding:14px 16px;z-index:10;
     box-shadow:0 8px 30px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
   .panel h1{font-size:17px;line-height:1.25;margin-bottom:2px}
@@ -24,12 +24,13 @@
   button:hover,.btnlink:hover{background:#28507a}
   button.gold{background:#ffd166;color:#20303f;border-color:#ffd166;font-weight:700}
   select{background:#1d3a56;color:#eaf2f8;border:1px solid #35608a;border-radius:8px;padding:5px 8px;font-size:12.5px}
-  #banner{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:10;max-width:640px;width:92%;
+  #banner{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:10;max-width:660px;width:92%;
     background:rgba(13,24,38,.93);color:#eaf2f8;border:1px solid #ffd166;border-radius:14px;
-    padding:12px 18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+    padding:11px 18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.45)}
   #banner .t{font-size:17px;font-weight:800;color:#ffd166}
   #banner .d{font-size:13px;line-height:1.5;margin-top:2px}
-  #timeline{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:10;max-width:760px;width:94%;
+  #banner .tm{font-size:11.5px;color:#9fc3dd;margin-top:3px}
+  #timeline{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:10;max-width:820px;width:96%;
     background:rgba(13,24,38,.93);border-radius:14px;padding:10px 12px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
   #barWrap{height:8px;background:#24405c;border-radius:99px;overflow:hidden;margin-bottom:8px}
   #bar{height:100%;width:0%;background:#ffd166;border-radius:99px}
@@ -38,15 +39,15 @@
   .chip.on{background:#ffd166;color:#20303f;font-weight:700;border-color:#ffd166}
   #fallback{display:none;position:fixed;inset:0;background:#0e1620;color:#ffd166;z-index:50;
     align-items:center;justify-content:center;text-align:center;padding:30px;font-size:15px;line-height:1.6}
-  @media(max-width:640px){.panel{width:238px}.panel .hideS{display:none}}
+  @media(max-width:640px){.panel{width:236px}.panel .hideS{display:none}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 
 <div class="panel">
-  <h1>🎬 Animasi Proses Pembuatan</h1>
-  <div class="sub">Dua pekerja membangun 1 bidang pagar (2,8 m) dari galian sampai jadi — 9 tahap, putar berulang. Tiap tahap bisa diklik di bawah.</div>
+  <h1>🎬 Proses Pembuatan — VERSI DETAIL</h1>
+  <div class="sub">12 bab • total 3 menit • kamera otomatis close-up ke bagian penting. Zoom & putar tetap bebas: seret / scroll / cubit kapan pun.</div>
 
   <h3>Putar</h3>
   <div class="btns">
@@ -61,16 +62,17 @@
   </div>
 
   <h3>Tampilan</h3>
-  <div class="row"><label for="tSpin">Kamera muter pelan</label><input type="checkbox" id="tSpin"></div>
+  <div class="row"><label for="tCam">Kamera otomatis (sutradara)</label><input type="checkbox" id="tCam" checked></div>
   <div class="row"><label for="tWorker">Pekerja</label><input type="checkbox" id="tWorker" checked></div>
+  <div class="row"><label for="tTags">Label ukuran / presisi</label><input type="checkbox" id="tTags" checked></div>
 
-  <h3 class="hideS">Tahap-tahapnya</h3>
+  <h3 class="hideS">Bab-babnya</h3>
   <div class="sub hideS" style="margin-bottom:2px">
-    1 Gali pondasi • 2 Pasang batu pondasi •
-    3 Tulangan + cor sloof • 4 Cor kolom •
-    5 Bentang kawat ram • 6 Tempel panel kain–semen •
-    7 Lapis penguat + plester • 8 Balok atas + topi •
-    9 Selesai 🎉
+    1 Ukur & gali (15″) • 2 Racik & aduk DETAIL (45″) •
+    3 Batu pondasi (12″) • 4 Tulangan (15″) • 5 Cor (15″) •
+    6 Kawat ram (15″) • 7 Panel kain (18″) • 8 Plester (15″) •
+    9 Curing (8″) • 10 Balok + topi (12″) • 11 Cat anti-UV (5″) •
+    12 Selesai (5″)
   </div>
 
   <div class="btns" style="margin-top:12px">
@@ -79,7 +81,7 @@
   </div>
 </div>
 
-<div id="banner"><div class="t" id="stageTitle">Tahap 1</div><div class="d" id="stageDesc">—</div></div>
+<div id="banner"><div class="t" id="stageTitle">Bab 1</div><div class="d" id="stageDesc">—</div><div class="tm" id="timeRead">0:00 / 3:00</div></div>
 
 <div id="timeline">
   <div id="barWrap"><div id="bar"></div></div>
@@ -111,10 +113,10 @@ const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x9fc7e8);
 scene.fog=new THREE.Fog(0x9fc7e8,80,180);
 const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,400);
-camera.position.set(4.8,2.8,5.6);
+camera.position.set(5.2,3.0,6.0);
 const controls=new OrbitControls(camera,renderer.domElement);
-controls.target.set(0,0.9,0); controls.enableDamping=true;
-controls.maxPolarAngle=Math.PI*0.52; controls.autoRotateSpeed=0.9;
+controls.target.set(0,0.7,0); controls.enableDamping=true;
+controls.maxPolarAngle=Math.PI*0.52; controls.minDistance=0.7; controls.maxDistance=40;
 
 scene.add(new THREE.HemisphereLight(0xdff2ff,0x5d7a4a,0.95));
 const sun=new THREE.DirectionalLight(0xfff3d6,1.6);
@@ -136,10 +138,18 @@ const MAT={
   ram:   new THREE.LineBasicMaterial({color:0x2e3944}),
   fabric:new THREE.MeshStandardMaterial({color:0xd8d2c2,roughness:.85,side:THREE.DoubleSide}),
   plaster:new THREE.MeshStandardMaterial({color:0xb9beb9,roughness:.95,side:THREE.DoubleSide}),
+  paint: new THREE.MeshStandardMaterial({color:0xdfe9f2,roughness:.6,side:THREE.DoubleSide}),
   wood:  new THREE.MeshStandardMaterial({color:0xb08954,roughness:.9}),
   steel: new THREE.MeshStandardMaterial({color:0x2f3b46,roughness:.45,metalness:.7}),
   bucket:new THREE.MeshStandardMaterial({color:0x35608a,roughness:.6}),
   helmet:new THREE.MeshStandardMaterial({color:0xffc61a,roughness:.5}),
+  water: new THREE.MeshStandardMaterial({color:0x3f8fd2,roughness:.15,transparent:true,opacity:.75}),
+  sand:  new THREE.MeshStandardMaterial({color:0xd6bd8a,roughness:1}),
+  cement:new THREE.MeshStandardMaterial({color:0xb9b9b4,roughness:1}),
+  split: new THREE.MeshStandardMaterial({color:0x777777,roughness:1}),
+  drymix:new THREE.MeshStandardMaterial({color:0xc4b299,roughness:1}),
+  wetmix:new THREE.MeshStandardMaterial({color:0x6f6f6c,roughness:.55}),
+  sack:  new THREE.MeshStandardMaterial({color:0xe4ddc8,roughness:.9}),
 };
 function box(w,h,d,mat,x,y,z,parent){
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
@@ -158,52 +168,58 @@ function ramGrid(w,h,s=0.125){
   for(let y=-h/2;y<=h/2+0.001;y+=s){ pts.push(new THREE.Vector3(-w/2,y,0),new THREE.Vector3(w/2,y,0)); }
   return new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),MAT.ram);
 }
-/* mesh yang tumbuh dari bawah: geometry digeser supaya skala Y berpusat di alas */
 function growBox(w,h,d,mat,x,yBase,z,parent){
   const geo=new THREE.BoxGeometry(w,h,d); geo.translate(0,h/2,0);
   const m=new THREE.Mesh(geo,mat);
   m.position.set(x,yBase,z); m.castShadow=true; m.receiveShadow=true;
-  (parent||scene).add(m); m.userData.h=h; return m;
+  (parent||scene).add(m); return m;
 }
-/* mesh yang tumbuh dari kiri */
 function growBoxL(w,h,d,mat,xLeft,y,z,parent){
   const geo=new THREE.BoxGeometry(w,h,d); geo.translate(w/2,0,0);
   const m=new THREE.Mesh(geo,mat);
   m.position.set(xLeft,y,z); m.castShadow=true; m.receiveShadow=true;
   (parent||scene).add(m); return m;
 }
+function makeTag(text,scale=1,color='#ffd166'){
+  const c=document.createElement('canvas'); c.width=512; c.height=112;
+  const x=c.getContext('2d');
+  x.fillStyle='rgba(10,20,32,0.88)';
+  x.beginPath(); x.roundRect(6,6,500,100,50); x.fill();
+  x.strokeStyle=color; x.lineWidth=5; x.stroke();
+  x.fillStyle=color; x.font='bold 44px Segoe UI, sans-serif';
+  x.textAlign='center'; x.textBaseline='middle'; x.fillText(text,256,58);
+  const tex=new THREE.CanvasTexture(c);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
+  sp.scale.set(1.7*scale,0.37*scale,1); sp.renderOrder=20; sp.visible=false;
+  scene.add(sp); return sp;
+}
 const clamp01=v=>Math.max(0,Math.min(1,v));
 const seg=(p,a,b)=>clamp01((p-a)/(b-a));
 const ease=v=>v*v*(3-2*v);
-/* ================= LINGKUNGAN ================= */
+const lerp=(a,b,k)=>a+(b-a)*k;
+/* ================= LINGKUNGAN & ELEMEN PAGAR ================= */
 const BAY=2.8, COLX=BAY/2;
+const EL={}, ST={}, TG={};
 {
   const grass=new THREE.Mesh(new THREE.PlaneGeometry(80,80),MAT.grass);
   grass.rotation.x=-Math.PI/2; grass.position.y=-0.46; grass.receiveShadow=true; scene.add(grass);
-  box(8,0.03,3.6,MAT.soil,0,-0.015,0,scene); // tanah kavling di area kerja
-  // tumpukan batu, tumpukan pasir, gulungan kain, ember & bak adukan (properti tetap)
+  box(9,0.03,4.4,MAT.soil,0.4,-0.015,0.4,scene);
+  // properti tetap: tumpukan batu, pasir, gulungan kain
   const pile=new THREE.Group(); pile.position.set(-2.9,0,1.15); scene.add(pile);
   [[0,0.09,0,.17],[-0.2,0.08,0.12,.14],[0.18,0.08,0.1,.15],[0,0.24,0.02,.14],[-0.1,0.22,-0.1,.12]].forEach(p=>{
     const s=new THREE.Mesh(new THREE.SphereGeometry(p[3],9,7),MAT.stone);
     s.position.set(p[0],p[1],p[2]); s.castShadow=true; pile.add(s); });
-  const sand=new THREE.Mesh(new THREE.ConeGeometry(0.55,0.5,14),new THREE.MeshStandardMaterial({color:0xd6bd8a,roughness:1}));
-  sand.position.set(2.95,0.25,1.2); sand.castShadow=true; scene.add(sand);
-  const roll=cyl(0.13,1.1,MAT.fabric,2.6,0.13,0.35,scene,'z'); roll.rotation.x=0;
-  cyl(0.13,1.1,MAT.fabric,2.85,0.13,0.4,scene,'z');
-  const bak=cyl(0.34,0.3,MAT.bucket,1.95,0.15,1.05,scene,'y',0.27);
-  const adukan=cyl(0.3,0.04,new THREE.MeshStandardMaterial({color:0xa9a9a2,roughness:.4}),1.95,0.3,1.05,scene);
+  const sand=new THREE.Mesh(new THREE.ConeGeometry(0.55,0.5,14),MAT.sand);
+  sand.position.set(3.6,0.25,0.75); sand.castShadow=true; scene.add(sand); ST.sandPile=sand;
+  cyl(0.13,1.1,MAT.fabric,2.5,0.13,-0.55,scene,'z');
+  cyl(0.13,1.1,MAT.fabric,2.75,0.13,-0.5,scene,'z');
+  const splitPile=new THREE.Mesh(new THREE.ConeGeometry(0.45,0.38,12),MAT.split);
+  splitPile.position.set(3.75,0.19,1.85); splitPile.castShadow=true; scene.add(splitPile);
 }
-
-/* ================= ELEMEN BANGUNAN (tumbuh per tahap) ================= */
-const EL={};
-// galian: lubang gelap + gundukan tanah di samping
 EL.trench=box(BAY+0.6,0.44,0.52,MAT.soilD,0,-0.235,0,scene);
-EL.trench.material=MAT.soilD;
 const mound=new THREE.Mesh(new THREE.ConeGeometry(0.7,0.45,12),MAT.soil);
 mound.position.set(-0.6,0.22,0.85); mound.castShadow=true; scene.add(mound); EL.mound=mound;
-// pondasi batu (tumbuh dari bawah galian)
 EL.found=growBox(BAY+0.6,0.45,0.5,MAT.stone,0,-0.45,0,scene);
-// tulangan sloof + sloof cor (tumbuh dari kiri)
 EL.sloofRebar=new THREE.Group(); scene.add(EL.sloofRebar);
 [-0.045,0.045].forEach(dz=>[-0.05,0.05].forEach(dy=>cyl(0.011,BAY+0.5,MAT.rebar,0,0.1+dy,dz,EL.sloofRebar,'x')));
 for(let x=-BAY/2+0.1;x<=BAY/2-0.05;x+=0.28){
@@ -213,37 +229,81 @@ for(let x=-BAY/2+0.1;x<=BAY/2-0.05;x+=0.28){
   ring.position.set(x,0.1,0); EL.sloofRebar.add(ring);
 }
 EL.sloof=growBoxL(BAY+0.6,0.2,0.15,MAT.conc,-(BAY+0.6)/2,0.1,0,scene);
-// tulangan kolom (muncul utuh) + bekisting + kolom cor (tumbuh dari bawah)
 EL.colRebar=new THREE.Group(); scene.add(EL.colRebar);
 EL.formwork=new THREE.Group(); scene.add(EL.formwork);
 EL.columns=[];
 [-COLX,COLX].forEach(cx=>{
   [-0.04,0.04].forEach(dx=>[-0.04,0.04].forEach(dz=>cyl(0.011,1.75,MAT.rebar,cx+dx,0.95,dz,EL.colRebar,'y')));
-  for(let y=0.2;y<=1.6;y+=0.2){
+  for(let y=0.2;y<=1.6;y+=0.15){
     const ring=new THREE.Group();
     cyl(0.005,0.105,MAT.begel,-0.0525,y,0,ring,'z'); cyl(0.005,0.105,MAT.begel,0.0525,y,0,ring,'z');
     cyl(0.005,0.105,MAT.begel,0,y,-0.0525,ring,'x'); cyl(0.005,0.105,MAT.begel,0,y,0.0525,ring,'x');
     ring.position.x=cx; EL.colRebar.add(ring);
   }
-  const fw=box(0.23,1.5,0.23,MAT.wood,cx,0.95,0,EL.formwork);
+  box(0.23,1.5,0.23,MAT.wood,cx,0.95,0,EL.formwork);
   EL.columns.push(growBox(0.15,1.6,0.15,MAT.conc,cx,0.2,0,scene));
 });
-// kawat ram (menggelinding terbuka dari kiri)
 EL.ram=new THREE.Group(); scene.add(EL.ram);
 {
   const g=ramGrid(BAY-0.15,1.35,0.125);
   g.geometry.translate((BAY-0.15)/2,0,0);
   g.position.set(-COLX+0.075,0.875,0); EL.ram.add(g); EL.ramGrid=g;
-  // gulungan ram di ujung kanan yang bergerak mengikuti bukaan
   EL.ramRoll=cyl(0.05,1.35,MAT.begel,0,0.875,0,EL.ram,'y');
 }
-// panel kain-semen (tumbuh dari bawah) + lapis plester
 EL.panel=growBox(BAY-0.15,1.35,0.026,MAT.fabric,0,0.2,0,scene);
 EL.plaster=growBox(BAY-0.15,1.35,0.012,MAT.plaster,0,0.2,0.02,scene);
-// balok atas (dari kiri) + topi (dari kiri)
+EL.paint=growBox(BAY-0.15,1.35,0.008,MAT.paint,0,0.2,0.032,scene);
 EL.beam=growBoxL(BAY+0.6,0.15,0.12,MAT.conc,-(BAY+0.6)/2,1.625,0,scene);
 EL.coping=growBoxL(BAY+0.7,0.1,0.26,MAT.concD,-(BAY+0.7)/2,1.75,0,scene);
-const ALL_GROW=[EL.found,EL.sloof,EL.panel,EL.plaster,EL.beam,EL.coping,...EL.columns];
+
+/* ================= STASIUN ADUK ================= */
+const SX=2.55, SZ=1.55;
+ST.group=new THREE.Group(); scene.add(ST.group);
+{
+  box(1.6,0.07,1.1,MAT.steel,SX,0.035,SZ,ST.group); // bak adukan (lantai aduk)
+  const mkPile=(mat,y)=>{ const m=new THREE.Mesh(new THREE.ConeGeometry(0.46,0.2,14),mat);
+    m.position.set(SX,y,SZ); m.castShadow=true; ST.group.add(m); return m; };
+  ST.layerSand=mkPile(MAT.sand,0.17);
+  ST.layerCement=mkPile(MAT.cement,0.26);
+  ST.layerSplit=mkPile(MAT.split,0.35);
+  ST.pileDry=mkPile(MAT.drymix,0.22); ST.pileDry.scale.set(1.15,1.4,1.15);
+  ST.pileWet=mkPile(MAT.wetmix,0.22); ST.pileWet.scale.set(1.15,1.3,1.15);
+  // sak semen
+  ST.sack=box(0.56,0.15,0.4,MAT.sack,1.62,0.1,1.05,ST.group); ST.sack.rotation.y=0.4;
+  // ember takar berjajar
+  ST.buckets=[];
+  [[1.8,'1'],[2.55,'2'],[3.3,'3']].forEach(b=>{
+    const bk=cyl(0.14,0.26,MAT.bucket,b[0],0.13,2.5,ST.group,'y',0.11); ST.buckets.push(bk);
+  });
+  // ember air + airnya
+  ST.waterBucket=cyl(0.15,0.28,MAT.bucket,3.35,0.14,1.0,ST.group,'y',0.12);
+  cyl(0.13,0.02,MAT.water,3.35,0.27,1.0,ST.group);
+  // aliran air saat menuang
+  ST.stream=cyl(0.016,0.55,MAT.water,2.95,0.42,1.32,ST.group);
+  ST.stream.rotation.z=0.35; ST.stream.visible=false;
+  // bak celup kain (adonan encer untuk panel)
+  ST.dipPan=box(1.1,0.12,0.6,MAT.steel,0.4,0.06,1.7,ST.group);
+  ST.dipSlurry=box(1.0,0.03,0.5,MAT.wetmix,0.4,0.12,1.7,ST.group);
+  // kain yang dicelup (muncul di bab panel)
+  ST.dipCloth=box(0.8,0.02,0.5,MAT.fabric,0.4,0.2,1.7,ST.group);
+  ST.dipCloth.visible=false;
+  // semprotan curing
+  ST.spray=cyl(0.012,0.5,MAT.water,0,0,0,scene); ST.spray.visible=false;
+}
+/* label presisi */
+TG.trenchW=makeTag('LEBAR GALIAN 50 cm',0.85); TG.trenchW.position.set(0,0.45,-0.55);
+TG.trenchD=makeTag('DALAM 45 cm',0.8); TG.trenchD.position.set(2.15,0.3,0.3);
+TG.sack=makeTag('SEMEN 50 kg',0.8); TG.sack.position.set(1.62,0.55,1.05);
+TG.b1=makeTag('1 • SEMEN',0.75,'#7CFC98'); TG.b1.position.set(1.8,0.62,2.5);
+TG.b2=makeTag('2 • PASIR',0.75,'#7CFC98'); TG.b2.position.set(2.55,0.62,2.5);
+TG.b3=makeTag('3 • SPLIT',0.75,'#7CFC98'); TG.b3.position.set(3.3,0.62,2.5);
+TG.water=makeTag('AIR ±½ EMBER',0.8,'#7CC4FC'); TG.water.position.set(3.0,0.85,1.3);
+TG.consist=makeTag('KONSISTENSI PAS ✓',0.85,'#7CFC98'); TG.consist.position.set(SX,0.95,SZ);
+TG.begel=makeTag('BEGEL Ø6 • JARAK 15 cm',0.8); TG.begel.position.set(-COLX,1.95,0.3);
+TG.ram=makeTag('KAWAT RAM • LUBANG 2,5 cm',0.85); TG.ram.position.set(0,1.85,0.3);
+TG.panel=makeTag('KAIN + RAM + KAIN = 3 cm',0.85); TG.panel.position.set(0,0.55,0.75);
+TG.height=makeTag('TINGGI TOTAL 1,8 m ✓',0.95,'#7CFC98'); TG.height.position.set(0,2.25,0.4);
+const ALL_TAGS=Object.values(TG);
 /* ================= PEKERJA ================= */
 function makeWorker(shirtColor,pantsColor){
   const g=new THREE.Group();
@@ -273,43 +333,54 @@ function makeWorker(shirtColor,pantsColor){
     return {p,f};
   }
   const armL=arm(-1), armR=arm(1);
-  // alat-alat (menempel di tangan kanan / kiri, tampil bergantian)
   const tools={};
   const shovel=new THREE.Group();
   cyl(0.02,0.75,MAT.wood,0,-0.3,0,shovel); box(0.16,0.2,0.03,MAT.steel,0,-0.72,0,shovel);
   shovel.position.set(0,-0.4,0.06); armR.f.add(shovel); tools.shovel=shovel;
   const trowel=new THREE.Group();
   box(0.05,0.12,0.02,MAT.wood,0,-0.05,0,trowel); box(0.13,0.16,0.015,MAT.steel,0,-0.2,0,trowel);
+  const blob=box(0.11,0.05,0.13,MAT.wetmix,0,-0.31,0,trowel); blob.visible=false;
   trowel.position.set(0,-0.4,0.05); armR.f.add(trowel); tools.trowel=trowel;
   const hammer=new THREE.Group();
   cyl(0.018,0.3,MAT.wood,0,-0.12,0,hammer); box(0.16,0.06,0.06,MAT.steel,0,-0.28,0,hammer);
   hammer.position.set(0,-0.4,0.05); armR.f.add(hammer); tools.hammer=hammer;
   const rollT=new THREE.Group();
   cyl(0.09,0.72,MAT.fabric,0,0,0,rollT,'x');
-  rollT.position.set(0,-0.42,0.1); armL.f.add(rollT); armR.f.add(new THREE.Group()); tools.roll=rollT;
+  rollT.position.set(0,-0.42,0.1); armL.f.add(rollT); tools.roll=rollT;
   const bucketT=new THREE.Group();
   cyl(0.13,0.24,MAT.bucket,0,-0.18,0,bucketT,'y',0.1);
   bucketT.position.set(0,-0.4,0.05); armL.f.add(bucketT); tools.bucket=bucketT;
+  const gayung=new THREE.Group();
+  cyl(0.02,0.3,MAT.wood,0,-0.1,0,gayung); cyl(0.07,0.09,MAT.bucket,0,-0.3,0,gayung,'y',0.05);
+  gayung.position.set(0,-0.4,0.05); armR.f.add(gayung); tools.gayung=gayung;
+  const roller=new THREE.Group();
+  cyl(0.015,0.25,MAT.steel,0,-0.1,0,roller); cyl(0.045,0.22,MAT.paint,0,-0.28,0,roller,'x');
+  roller.position.set(0,-0.4,0.05); armR.f.add(roller); tools.roller=roller;
+  const stick=new THREE.Group();
+  cyl(0.016,0.8,MAT.wood,0,-0.35,0,stick);
+  stick.position.set(0,-0.4,0.05); armR.f.add(stick); tools.stick=stick;
   Object.values(tools).forEach(t=>t.visible=false);
   scene.add(g);
-  return {g,torsoG,headG,armL,armR,legL,legR,tools,
+  return {g,torsoG,headG,armL,armR,legL,legR,tools,blob,
     target:new THREE.Vector3(0,0,2), face:0, action:'idle', tool:null, phase:Math.random()*6};
 }
-const W1=makeWorker(0xd9534f,0x2b3a67);  // kaos merah
-const W2=makeWorker(0x2e7d5b,0x4a3728);  // kaos hijau
+const W1=makeWorker(0xd9534f,0x2b3a67);
+const W2=makeWorker(0x2e7d5b,0x4a3728);
 W1.g.position.set(-1.8,0,1.6); W2.g.position.set(1.8,0,1.6);
 const workers=[W1,W2];
-
-function setTool(w,name){ w.tool=name; Object.entries(w.tools).forEach(([k,t])=>t.visible=(k===name)); }
+function setTool(w,name){ w.tool=name; Object.entries(w.tools).forEach(([k,t])=>t.visible=(k===name)); if(name!=='trowel') w.blob.visible=false; }
+function setWorker(w,cfg){
+  if(!cfg) return;
+  w.target.set(cfg.p[0],0,cfg.p[1]); w.face=cfg.f; w.action=cfg.a; setTool(w,cfg.tool||null);
+  w.blob.visible=!!cfg.blob;
+}
 function pose(w,t){
   const a=w.action, ph=w.phase, s=Math.sin;
   const moving=w.g.position.distanceTo(w.target)>0.12;
-  // kaki: jalan kalau bergerak, selain itu ikut aksi
   if(moving){ w.legL.rotation.x=s(t*7+ph)*0.55; w.legR.rotation.x=-s(t*7+ph)*0.55; }
-  else if(a==='dig'){ w.legL.rotation.x=-0.3; w.legR.rotation.x=0.35; }
+  else if(a==='dig'||a==='scoop'){ w.legL.rotation.x=-0.3; w.legR.rotation.x=0.35; }
   else { w.legL.rotation.x=0.04*s(t*1.3+ph); w.legR.rotation.x=-0.04*s(t*1.3+ph); }
   w.g.position.y=moving?Math.abs(s(t*7+ph))*0.04:0;
-  // bawaan
   w.torsoG.rotation.x=0.03*s(t*1.3+ph); w.torsoG.rotation.y=0;
   w.armL.p.rotation.set(0.06*s(t*1.3+ph),0,0.1); w.armR.p.rotation.set(-0.06*s(t*1.3+ph),0,-0.1);
   w.armL.f.rotation.x=-0.15; w.armR.f.rotation.x=-0.15;
@@ -318,13 +389,17 @@ function pose(w,t){
     w.torsoG.rotation.x=0.5+0.22*s(t*2.3+ph);
     w.armR.p.rotation.x=-1.35+0.45*s(t*2.3+ph); w.armL.p.rotation.x=-1.15+0.45*s(t*2.3+ph);
     w.armL.f.rotation.x=-0.3; w.armR.f.rotation.x=-0.3;
+  } else if(a==='scoop'){
+    w.torsoG.rotation.x=0.42+0.3*s(t*1.7+ph);
+    w.armR.p.rotation.x=-1.0+0.5*s(t*1.7+ph); w.armL.p.rotation.x=-0.9+0.5*s(t*1.7+ph);
+    w.armL.f.rotation.x=-0.4; w.armR.f.rotation.x=-0.4;
   } else if(a==='lift'){
     w.torsoG.rotation.x=0.3+0.28*s(t*1.5+ph);
     w.armR.p.rotation.x=-0.8+0.3*s(t*1.5+ph); w.armL.p.rotation.x=-0.8+0.3*s(t*1.5+ph);
   } else if(a==='mix'){
     w.torsoG.rotation.x=0.42;
     w.armR.p.rotation.x=-1.05+0.28*Math.cos(t*3.2+ph); w.armR.p.rotation.z=0.3*s(t*3.2+ph);
-    w.armR.f.rotation.x=-0.5;
+    w.armR.f.rotation.x=-0.5; w.armL.p.rotation.x=-0.7; w.armL.f.rotation.x=-0.5;
   } else if(a==='pour'){
     w.torsoG.rotation.x=0.18;
     w.armL.p.rotation.x=-2.2+0.15*s(t*1.6+ph); w.armL.f.rotation.x=-0.9;
@@ -350,122 +425,216 @@ function pose(w,t){
   } else if(a==='point'){
     w.armR.p.rotation.x=-1.45; w.armR.f.rotation.x=0;
     w.headG.rotation.y=0.3*s(t*0.9+ph);
+  } else if(a==='spray'){
+    w.torsoG.rotation.x=0.12;
+    w.armR.p.rotation.x=-1.25+0.12*s(t*2.6+ph); w.armR.f.rotation.x=-0.5+0.2*s(t*5+ph);
+    w.armL.p.rotation.x=-0.4;
+  } else if(a==='paint'){
+    w.armR.p.rotation.x=-1.85+0.55*s(t*2.1+ph); w.armR.f.rotation.x=-0.25;
+    w.torsoG.rotation.x=0.06; w.headG.rotation.y=0.15*s(t*1.1+ph);
+  } else if(a==='vibrate'){
+    w.torsoG.rotation.x=0.3;
+    w.armR.p.rotation.x=-0.95+0.06*s(t*28+ph); w.armR.f.rotation.x=-0.35;
+    w.armL.p.rotation.x=-0.8;
+  } else if(a==='level'){
+    w.armL.p.rotation.x=-1.25; w.armR.p.rotation.x=-1.25;
+    w.armL.f.rotation.x=-0.05; w.armR.f.rotation.x=-0.05;
+    w.headG.rotation.x=0.15;
   } else if(a==='thumbsup'){
     w.armR.p.rotation.x=-3.05; w.armR.f.rotation.x=-0.2;
     w.armL.p.rotation.z=0.5; w.headG.rotation.x=0.12*s(t*2.4+ph);
   }
 }
-/* ================= TAHAP-TAHAP ================= */
-const DUR=8, STAGES=[
- {t:'Tahap 1 — Ukur & Gali Pondasi',
-  d:'Tarik benang ukur dulu, lalu gali pondasi menerus: lebar 50 cm, dalam 45 cm.',
-  w1:{p:[-0.5,0.8],f:Math.PI,a:'dig',tool:'shovel'},
-  w2:{p:[1.7,1.0],f:Math.PI,a:'point',tool:null}},
- {t:'Tahap 2 — Pasang Batu Pondasi',
-  d:'Batu belah disusun pakai adukan 1 semen : 4 pasir, diratakan sampai setinggi tanah.',
-  w1:{p:[-2.2,0.95],f:Math.PI/2,a:'lift',tool:null},
-  w2:{p:[-0.3,0.6],f:Math.PI,a:'trowel',tool:'trowel'}},
- {t:'Tahap 3 — Tulangan & Cor Sloof',
-  d:'Tulangan sloof (4 besi Ø10 + begel Ø6) dipasang, tulangan kolom sekalian didirikan, lalu sloof dicor 1 : 2 : 3 — airnya ±½ dari semen.',
-  w1:{p:[0.9,0.6],f:Math.PI,a:'hold',tool:null},
-  w2:{p:[1.6,0.95],f:0.4,a:'mix',tool:null}},
- {t:'Tahap 4 — Cor Kolom',
-  d:'Bekisting kolom dipasang, kolom 15×15 dicor 1 : 2 : 3 sedikit demi sedikit sambil digetar supaya padat, tidak keropos.',
-  w1:{p:[-1.05,0.55],f:Math.PI,a:'pour',tool:'bucket'},
-  w2:{p:[1.75,0.55],f:Math.PI,a:'hold',tool:null}},
- {t:'Tahap 5 — Bentang Kawat Ram',
-  d:'Kawat ram galvanis (lubang 2,5 cm) dibentangkan antar kolom, diikat kawat bendrat ke kolom dan sloof. Ini tulangan panelnya — yang bikin kuat.',
-  w1:{p:[-1.6,0.5],f:Math.PI,a:'staple',tool:'hammer'},
-  w2:{p:[1.55,0.5],f:Math.PI,a:'hold',tool:null}},
- {t:'Tahap 6 — Tempel Panel Kain–Semen',
-  d:'Kain geotekstil dibasahi dulu, dicelup adonan 1 semen : 2 pasir (pasirnya yang 2), lalu ditempel di kedua sisi kawat ram dan ditekan rata.',
-  w1:{p:[0.7,0.55],f:Math.PI,a:'carry',tool:'roll'},
-  w2:{p:[-0.9,0.5],f:Math.PI,a:'hold',tool:null}},
- {t:'Tahap 7 — Lapis Penguat + Plester',
-  d:'Lapisi lagi adonan sampai kawat ram tertutup semua (tebal total ±3 cm), plester sisi luar 1 : 3. Sesudahnya disiram / curing tiap hari 3–7 hari.',
-  w1:{p:[0,0.55],f:Math.PI,a:'trowel',tool:'trowel'},
-  w2:{p:[1.6,0.95],f:0.4,a:'mix',tool:null}},
- {t:'Tahap 8 — Balok Atas + Topi Pagar',
-  d:'Balok atas 12×15 dicor mengikat semua ujung kolom, lalu ditutup topi pagar supaya air hujan tidak merembes masuk ke panel.',
-  w1:{p:[0.4,0.55],f:Math.PI,a:'lift',tool:null},
-  w2:{p:[-0.9,0.55],f:Math.PI,a:'lift',tool:null}},
- {t:'Tahap 9 — Selesai! 🎉',
-  d:'Satu bidang pagar jadi: tinggi 1,8 m, rangka cor 1 : 2 : 3 + panel kain–semen bertulang kawat ram. Tinggal dicat anti-UV biar awet.',
-  w1:{p:[-0.85,1.35],f:0,a:'thumbsup',tool:null},
-  w2:{p:[0.95,1.35],f:0,a:'thumbsup',tool:null}},
+/* ================= BAB-BAB (total 180 detik) ================= */
+const MIX=[
+ {f:[0,0.13], d:'Bahan digelar di stasiun aduk: sak semen 50 kg dibuka, tumpukan pasir & split disiapkan, ember air penuh. Semua dekat bak adukan biar sekali angkut.',
+  w1:{p:[1.35,1.4],f:1.4,a:'carry',tool:null}, w2:{p:[3.35,2.05],f:-2.4,a:'point',tool:null}},
+ {f:[0.13,0.31], d:'TAKAR PAKAI EMBER — patokannya ember, bukan kira-kira: 1 ember SEMEN, 2 ember PASIR, 3 ember SPLIT untuk cor 1:2:3. Untuk panel kain: 1 semen : 2 pasir, tanpa split.',
+  w1:{p:[1.9,1.45],f:1.5,a:'scoop',tool:'shovel'}, w2:{p:[2.55,2.4],f:Math.PI,a:'hold',tool:null}},
+ {f:[0.31,0.47], d:'Tuang berurutan ke bak adukan: pasir dulu diratakan, semen ditabur di atasnya, split terakhir. Urutan ini bikin adukan cepat rata.',
+  w1:{p:[1.95,1.3],f:1.5,a:'pour',tool:null}, w2:{p:[3.2,1.5],f:-1.6,a:'scoop',tool:'shovel'}},
+ {f:[0.47,0.65], d:'ADUK KERING dulu — cangkul dibolak-balik dari dua sisi sampai warnanya rata. Belum dikasih air sama sekali di tahap ini.',
+  w1:{p:[1.9,1.5],f:1.5,a:'mix',tool:'shovel'}, w2:{p:[3.2,1.55],f:-1.6,a:'mix',tool:'shovel'}},
+ {f:[0.65,0.80], d:'Buat kawah di tengah gundukan, tuang AIR ±½ ember SEDIKIT DEMI SEDIKIT. Sekali tuang semua = encer dan cor-nya lemah.',
+  w1:{p:[1.9,1.5],f:1.5,a:'mix',tool:'shovel'}, w2:{p:[3.3,1.15],f:-1.9,a:'pour',tool:'bucket'}},
+ {f:[0.80,0.93], d:'ADUK BASAH sampai homogen: warna abu gelap rata, tidak ada gumpalan kering, tidak berair. Ini adukan yang siap pakai.',
+  w1:{p:[1.9,1.5],f:1.5,a:'mix',tool:'shovel'}, w2:{p:[3.2,1.55],f:-1.6,a:'mix',tool:'shovel'}},
+ {f:[0.93,1.01], d:'UJI KONSISTENSI: adukan diangkat pakai sekop — nempel, tidak langsung jatuh, tidak encer. Pas! Siap diangkut ember ke titik cor.',
+  w1:{p:[2.0,1.65],f:1.2,a:'trowel',tool:'trowel',blob:true}, w2:{p:[3.25,1.95],f:-2.8,a:'thumbsup',tool:null}},
 ];
-const TOTAL=DUR*STAGES.length;
-let T=0, playing=true, speed=1, curStage=-1;
+const CH=[
+ {dur:15, short:'Ukur & Gali', name:'Ukur & Gali Pondasi',
+  d:'Tarik benang ukur, pasang patok, lalu gali pondasi menerus: lebar 50 cm, dalam 45 cm. Dinding galian dibuat tegak, dasar diratakan.',
+  cam:[[5.2,3.0,6.0],[0,0.7,0]],
+  w1:{p:[-0.5,0.8],f:Math.PI,a:'dig',tool:'shovel'}, w2:{p:[1.7,1.0],f:Math.PI,a:'point',tool:null}},
+ {dur:45, short:'Racik & Aduk', name:'Racik & Aduk Adukan — DETAIL',
+  d:'', cam:[[4.3,1.6,3.95],[2.55,0.3,1.55]], mix:true},
+ {dur:12, short:'Batu Pondasi', name:'Pasang Batu Pondasi',
+  d:'Batu belah disusun pakai adukan 1 semen : 4 pasir (hasil racikan tadi), celah diisi penuh, diratakan sampai setinggi tanah.',
+  cam:[[4.2,2.2,4.6],[0,0.3,0]],
+  w1:{p:[-2.2,0.95],f:Math.PI/2,a:'lift',tool:null}, w2:{p:[-0.3,0.6],f:Math.PI,a:'trowel',tool:'trowel'}},
+ {dur:15, short:'Tulangan', name:'Pasang Tulangan Besi',
+  d:'Tulangan sloof (4 besi Ø10 + begel Ø6) dipasang, tulangan kolom didirikan dan diikat kawat bendrat. Jarak begel kolom rapat: tiap 15 cm.',
+  cam:[[-2.7,1.5,2.7],[-1.2,0.9,0]],
+  w1:{p:[0.9,0.6],f:Math.PI,a:'hold',tool:null}, w2:{p:[-1.05,0.55],f:Math.PI,a:'staple',tool:'hammer'}},
+ {dur:15, short:'Cor', name:'Cor Sloof & Kolom',
+  d:'Sloof dicor lebih dulu, lalu bekisting kolom dipasang dan dicor 1:2:3 sedikit demi sedikit sambil ditusuk-tusuk tongkat (digetar) supaya padat, tidak keropos.',
+  cam:[[-4.2,2.3,4.4],[0,0.8,0]],
+  w1:{p:[-1.05,0.55],f:Math.PI,a:'pour',tool:'bucket'}, w2:{p:[0.6,0.55],f:Math.PI,a:'vibrate',tool:'stick'}},
+ {dur:15, short:'Kawat Ram', name:'Bentang Kawat Ram',
+  d:'Kawat ram galvanis (lubang 2,5 cm) dibentangkan antar kolom dari gulungan, ditarik kencang, lalu diikat kawat bendrat ke kolom dan sloof. Ini tulangan panelnya.',
+  cam:[[2.8,1.5,2.9],[0.5,0.9,0]],
+  w1:{p:[-1.6,0.5],f:Math.PI,a:'staple',tool:'hammer'}, w2:{p:[1.55,0.5],f:Math.PI,a:'hold',tool:null}},
+ {dur:18, short:'Panel Kain', name:'Celup & Tempel Panel Kain–Semen',
+  d:'Kain geotekstil dibasahi, dicelup bak adonan encer 1:2 sampai meresap, lalu ditempel di KEDUA sisi kawat ram dan ditekan rata. Susunannya: kain + kawat ram + kain.',
+  cam:[[3.4,1.7,3.9],[0.2,0.8,0.6]],
+  w1:{p:[0.7,0.55],f:Math.PI,a:'press',tool:null}, w2:{p:[-0.9,0.5],f:Math.PI,a:'hold',tool:null}},
+ {dur:15, short:'Plester', name:'Lapis Penguat + Plester',
+  d:'Lapisi lagi adonan sampai kawat ram tertutup semua (tebal total ±3 cm), lalu plester sisi luar 1:3 dan diratakan sekop dari ujung ke ujung.',
+  cam:[[4.4,2.2,4.6],[0,0.9,0]],
+  w1:{p:[0,0.55],f:Math.PI,a:'trowel',tool:'trowel'}, w2:{p:[1.95,1.35],f:1.5,a:'mix',tool:'shovel'}},
+ {dur:8, short:'Curing', name:'Curing — Siram Air',
+  d:'Panel yang baru jadi disiram air pakai gayung supaya mengering perlahan dan tidak retak rambut. Diulang tiap hari selama 3–7 hari.',
+  cam:[[3.8,1.9,4.2],[0,0.9,0]],
+  w1:{p:[0,0.55],f:Math.PI,a:'spray',tool:'gayung'}, w2:{p:[0.8,0.75],f:Math.PI,a:'carry',tool:'bucket'}},
+ {dur:12, short:'Balok + Topi', name:'Balok Atas + Topi Pagar',
+  d:'Balok atas 12×15 dicor mengikat semua ujung kolom, lalu ditutup topi pagar supaya air hujan tidak merembes masuk ke panel.',
+  cam:[[4.6,2.6,5.0],[0,1.1,0]],
+  w1:{p:[0.4,0.55],f:Math.PI,a:'lift',tool:null}, w2:{p:[-0.9,0.55],f:Math.PI,a:'lift',tool:null}},
+ {dur:5, short:'Cat Anti-UV', name:'Cat Anti-UV',
+  d:'Sentuhan wajib terakhir: cat anti-UV satu lapis rata. Geotekstil itu plastik — tanpa ini dia getas kena matahari dalam 1–2 tahun.',
+  cam:[[3.2,1.7,3.4],[0,1.0,0]],
+  w1:{p:[0,0.5],f:Math.PI,a:'paint',tool:'roller'}, w2:{p:[1.7,0.65],f:Math.PI,a:'hold',tool:'bucket'}},
+ {dur:5, short:'Selesai', name:'Selesai — Cek Ukuran Akhir',
+  d:'Satu bidang pagar jadi dan dicek: tinggi total 1,8 m pas. Rangka cor 1:2:3 + panel kain–semen bertulang kawat ram. Tinggal ulangi ke bidang berikutnya.',
+  cam:[[5.6,3.2,6.4],[0,0.9,0]],
+  w1:{p:[-0.85,1.35],f:0,a:'thumbsup',tool:null}, w2:{p:[0.95,1.35],f:0,a:'thumbsup',tool:null}},
+];
+const STARTS=[]; { let acc=0; CH.forEach(c=>{ STARTS.push(acc); acc+=c.dur; }); }
+const TOTAL=STARTS[STARTS.length-1]+CH[CH.length-1].dur;
+let T=0, playing=true, speed=1, autoCam=true, tagsOn=true, curCh=-1, curSub=-1, camHold=false;
 
 const chipsEl=document.getElementById('chips');
-STAGES.forEach((s,i)=>{
-  const b=document.createElement('button'); b.className='chip'; b.textContent=(i+1)+'. '+s.t.split('—')[1].trim();
-  b.addEventListener('click',()=>{ T=i*DUR+0.01; curStage=-1; });
+CH.forEach((c,i)=>{
+  const b=document.createElement('button'); b.className='chip'; b.textContent=(i+1)+'. '+c.short;
+  b.addEventListener('click',()=>{ T=STARTS[i]+0.01; curCh=-1; curSub=-1; camHold=false; });
   chipsEl.appendChild(b);
 });
-function setWorker(w,cfg){
-  w.target.set(cfg.p[0],0,cfg.p[1]); w.face=cfg.f; w.action=cfg.a; setTool(w,cfg.tool);
+function fmt(s){ return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'); }
+function tag(sp,v){ sp.visible=v&&tagsOn; }
+function onChapter(idx){
+  const c=CH[idx];
+  document.getElementById('stageTitle').textContent='Bab '+(idx+1)+'/12 — '+c.name;
+  document.getElementById('stageDesc').textContent=c.mix?MIX[0].d:c.d;
+  if(!c.mix){ setWorker(W1,c.w1); setWorker(W2,c.w2); }
+  curSub=-1; camHold=false;
+  [...chipsEl.children].forEach((ch,i)=>ch.classList.toggle('on',i===idx));
 }
-function applyStage(idx,p){
-  const show=(o,v)=>{ o.visible=v; };
+function applyChapter(idx,p,t){
   const gY=(m,v)=>{ m.visible=v>0.01; m.scale.y=Math.max(v,0.001); };
   const gX=(m,v)=>{ m.visible=v>0.01; m.scale.x=Math.max(v,0.001); };
-  // galian + gundukan
-  show(EL.trench, idx===0); if(idx===0) EL.trench.scale.x=ease(seg(p,0,0.7));
-  EL.mound.visible=idx<2; EL.mound.scale.setScalar(idx===0?Math.max(ease(p),0.01):1);
-  // pondasi
-  gY(EL.found, idx<1?0 : idx===1?ease(p) : 1);
-  // sloof
-  EL.sloofRebar.visible=(idx===2 && p<0.5);
-  gX(EL.sloof, idx<2?0 : idx===2?seg(p,0.45,1) : 1);
-  // kolom
-  EL.colRebar.visible=(idx===2&&p>=0.5)||idx===3;
-  EL.formwork.visible=(idx===3&&p<0.92);
-  EL.formwork.position.z=(idx===3)?seg(p,0.8,0.95)*0.55:0;
-  EL.columns.forEach(c=>gY(c, idx<3?0 : idx===3?seg(p,0.15,0.85) : 1));
-  // kawat ram
-  if(idx<4){ EL.ram.visible=false; }
+  ALL_TAGS.forEach(sp=>sp.visible=false);
+  ST.group.visible=idx>=1;
+  ST.spray.visible=false;
+  // keadaan dasar per bab (kumulatif)
+  EL.trench.visible=(idx===0); if(idx===0) EL.trench.scale.x=ease(seg(p,0,0.7));
+  EL.mound.visible=(idx===0); if(idx===0) EL.mound.scale.setScalar(Math.max(ease(p),0.01));
+  tag(TG.trenchW,idx===0); tag(TG.trenchD,idx===0);
+  gY(EL.found, idx<2?0 : idx===2?ease(p) : 1);
+  EL.sloofRebar.visible=(idx===3)||(idx===4&&p<0.3);
+  EL.colRebar.visible=(idx===3&&p>=0.25)||(idx===4&&p<0.6);
+  tag(TG.begel,idx===3);
+  gX(EL.sloof, idx<4?0 : idx===4?seg(p,0.25,0.6) : 1);
+  EL.formwork.visible=(idx===4&&p>=0.3&&p<0.92);
+  EL.formwork.position.z=(idx===4)?seg(p,0.8,0.95)*0.55:0;
+  EL.columns.forEach(c=>gY(c, idx<4?0 : idx===4?seg(p,0.35,0.9) : 1));
+  if(idx<5){ EL.ram.visible=false; }
   else{
     EL.ram.visible=true;
-    const v=idx===4?ease(p):1;
+    const v=idx===5?ease(p):1;
     EL.ramGrid.scale.x=Math.max(v,0.001);
-    EL.ramRoll.visible=(idx===4&&p<0.98);
+    EL.ramRoll.visible=(idx===5&&p<0.98);
     EL.ramRoll.position.x=-COLX+0.075+(BAY-0.15)*v;
   }
-  // panel + plester
-  gY(EL.panel, idx<5?0 : idx===5?seg(p,0.25,1) : 1);
-  gY(EL.plaster, idx<6?0 : idx===6?seg(p,0.1,0.95) : 1);
-  // balok + topi
-  gX(EL.beam, idx<7?0 : idx===7?seg(p,0,0.55) : 1);
-  gX(EL.coping, idx<7?0 : idx===7?seg(p,0.55,1) : 1);
-  // pekerja tahap 7 menyapu plester dari kiri ke kanan
-  if(idx===6){ W1.target.x=-1.05+2.1*p; }
-}
-function onStage(idx){
-  const s=STAGES[idx];
-  document.getElementById('stageTitle').textContent=s.t;
-  document.getElementById('stageDesc').textContent=s.d;
-  setWorker(W1,s.w1); setWorker(W2,s.w2);
-  [...chipsEl.children].forEach((c,i)=>c.classList.toggle('on',i===idx));
+  tag(TG.ram,idx===5);
+  ST.dipCloth.visible=(idx===6&&p<0.32);
+  if(idx===6&&p<0.32) ST.dipCloth.position.y=0.2+0.05*Math.sin(t*3);
+  gY(EL.panel, idx<6?0 : idx===6?seg(p,0.3,1) : 1);
+  tag(TG.panel,idx===6&&p>0.55);
+  gY(EL.plaster, idx<7?0 : idx===7?seg(p,0.1,0.95) : 1);
+  gX(EL.beam, idx<9?0 : idx===9?seg(p,0,0.55) : 1);
+  gX(EL.coping, idx<9?0 : idx===9?seg(p,0.55,1) : 1);
+  gY(EL.paint, idx<10?0 : idx===10?seg(p,0.05,0.95) : 1);
+  tag(TG.height,idx===11);
+  // gerakan menyapu pekerja di bab bergerak-horizontal
+  if(idx===7) W1.target.x=-1.05+2.1*p;
+  if(idx===8){ W1.target.x=-1.1+2.2*p; W2.target.x=W1.target.x+0.75;
+    ST.spray.visible=true;
+    ST.spray.position.set(W1.g.position.x+0.05,0.95,0.32);
+    ST.spray.rotation.x=0.6; }
+  if(idx===10) W1.target.x=-1.05+2.1*p;
+  if(idx===6){
+    if(p<0.3){ W1.target.set(0.1,0,1.0); W1.face=Math.PI; if(W1.action!=='carry'){ W1.action='carry'; setTool(W1,'roll'); } }
+    else if(W1.action!=='press'){ W1.action='press'; setTool(W1,null); W1.target.set(0.7,0,0.55); W1.face=Math.PI; }
+  }
+  /* ===== BAB ADUK: sub-langkah ===== */
+  if(idx===1){
+    const si=MIX.findIndex(m=>p>=m.f[0]&&p<m.f[1]);
+    const sub=MIX[Math.max(0,si)];
+    if(si!==curSub&&si>=0){ curSub=si;
+      document.getElementById('stageDesc').textContent=sub.d;
+      setWorker(W1,sub.w1); setWorker(W2,sub.w2);
+    }
+    ST.layerSand.visible=p>=0.33&&p<0.47;
+    ST.layerCement.visible=p>=0.38&&p<0.47;
+    ST.layerSplit.visible=p>=0.43&&p<0.47;
+    ST.pileDry.visible=p>=0.47&&p<0.80;
+    ST.pileWet.visible=p>=0.80;
+    ST.sack.rotation.z=seg(p,0.36,0.45)*-0.65;
+    tag(TG.sack,p<0.47);
+    tag(TG.b1,p>=0.15&&p<0.31); tag(TG.b2,p>=0.20&&p<0.31); tag(TG.b3,p>=0.25&&p<0.31);
+    const pouring=p>=0.67&&p<0.79;
+    ST.stream.visible=pouring;
+    tag(TG.water,pouring);
+    tag(TG.consist,p>=0.93);
+  } else {
+    ST.layerSand.visible=ST.layerCement.visible=ST.layerSplit.visible=false;
+    ST.pileDry.visible=false;
+    ST.pileWet.visible=idx>1;
+    ST.sack.rotation.z=0;
+    ST.stream.visible=false;
+  }
 }
 document.getElementById('btnPlay').addEventListener('click',e=>{
   playing=!playing; e.target.textContent=playing?'⏸ Jeda':'▶ Putar';
 });
-document.getElementById('btnRestart').addEventListener('click',()=>{ T=0; curStage=-1; });
+document.getElementById('btnRestart').addEventListener('click',()=>{ T=0; curCh=-1; curSub=-1; });
 document.getElementById('selSpeed').addEventListener('change',e=>speed=parseFloat(e.target.value));
-document.getElementById('tSpin').addEventListener('change',e=>controls.autoRotate=e.target.checked);
+document.getElementById('tCam').addEventListener('change',e=>autoCam=e.target.checked);
 document.getElementById('tWorker').addEventListener('change',e=>workers.forEach(w=>w.g.visible=e.target.checked));
+document.getElementById('tTags').addEventListener('change',e=>tagsOn=e.target.checked);
+renderer.domElement.addEventListener('pointerdown',()=>camHold=true);
 
 /* ================= LOOP ================= */
 const clock=new THREE.Clock();
+const camPosV=new THREE.Vector3(), camTgtV=new THREE.Vector3();
 function animate(){
   requestAnimationFrame(animate);
   const dt=Math.min(clock.getDelta(),0.05), t=clock.elapsedTime;
   if(playing) T=(T+dt*speed)%TOTAL;
-  const idx=Math.floor(T/DUR), p=(T%DUR)/DUR;
-  if(idx!==curStage){ curStage=idx; onStage(idx); }
-  applyStage(idx,p);
+  let idx=CH.length-1;
+  for(let i=0;i<CH.length;i++){ if(T>=STARTS[i]&&T<STARTS[i]+CH[i].dur){ idx=i; break; } }
+  const p=(T-STARTS[idx])/CH[idx].dur;
+  if(idx!==curCh){ curCh=idx; onChapter(idx); }
+  applyChapter(idx,p,t);
   document.getElementById('bar').style.width=(T/TOTAL*100)+'%';
+  document.getElementById('timeRead').textContent=fmt(T)+' / '+fmt(TOTAL);
+  if(autoCam&&!camHold){
+    const c=CH[idx].cam;
+    camPosV.set(c[0][0],c[0][1],c[0][2]); camTgtV.set(c[1][0],c[1][1],c[1][2]);
+    const k=1-Math.exp(-1.4*dt);
+    camera.position.lerp(camPosV,k); controls.target.lerp(camTgtV,k);
+  }
   workers.forEach(w=>{
     if(!w.g.visible) return;
     const k=1-Math.exp(-3.2*dt);
