@@ -1,0 +1,30 @@
+.panel{position:fixed;top:12px;left:12px;width:292px;max-height:calc(100vh - 24px);overflow-y:auto;
+    background:rgba(13,24,38,.92);color:#eaf2f8;border-radius:14px;padding:14px 16px;z-index:10;
+    box-shadow:0 8px 30px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+  .panel h1{font-size:17px;line-height:1.25;margin-bottom:2px}
+  .panel .sub{font-size:12px;color:#9fc3dd;margin-bottom:10px}
+  .panel h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#ffd166;margin:12px 0 6px}
+  .row{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:3px 0}
+  .row label{cursor:pointer}
+  .row input[type=checkbox]{width:16px;height:16px;accent-color:#ffd166;cursor:pointer}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  button,.btnlink{background:#1d3a56;color:#eaf2f8;border:1px solid #35608a;border-radius:8px;
+    padding:6px 10px;font-size:12.5px;cursor:pointer;text-decoration:none;display:inline-block}
+  button:hover,.btnlink:hover{background:#28507a}
+  button.gold{background:#ffd166;color:#20303f;border-color:#ffd166;font-weight:700}
+  select{background:#1d3a56;color:#eaf2f8;border:1px solid #35608a;border-radius:8px;padding:5px 8px;font-size:12.5px}
+  #banner{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:10;max-width:660px;width:92%;
+    background:rgba(13,24,38,.93);color:#eaf2f8;border:1px solid #ffd166;border-radius:14px;
+    padding:11px 18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+  #banner .t{font-size:17px;font-weight:800;color:#ffd166}
+  #banner .d{font-size:13px;line-height:1.5;margin-top:2px}
+  #banner .tm{font-size:11.5px;color:#9fc3dd;margin-top:3px}
+  #timeline{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:10;max-width:820px;width:96%;
+    background:rgba(13,24,38,.93);border-radius:14px;padding:10px 12px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+  #barWrap{height:8px;background:#24405c;border-radius:99px;overflow:hidden;margin-bottom:8px}
+  #bar{height:100%;width:0%;background:#ffd166;border-radius:99px}
+  #chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+  .chip{background:#1d3a56;color:#cfe3f2;border:1px solid #35608a;border-radius:99px;padding:4px 9px;font-size:11.5px;cursor:pointer}
+  .chip.on{background:#ffd166;color:#20303f;font-weight:700;border-color:#ffd166}
+  
+  @media(max-width:640px){.panel{width:236px}.panel .hideS{display:none}}

@@ -1,5 +1,20 @@
 # Pagar 3D — Tanah 25 × 8 m
 
+## Struktur file (dipecah biar ringkas & ringan)
+
+```
+index.html / kerangka.html / proses.html   ← shell tipis (HTML + panel saja)
+assets/css/base.css                        ← gaya dasar bersama
+assets/css/index|kerangka|proses.css       ← gaya khas tiap halaman
+assets/js/common.js                        ← material, helper mesh, label, easing
+assets/js/worker.js                        ← figur pekerja + pose + efek gali
+assets/js/index|kerangka|proses.js         ← logika tiap halaman
+```
+
+Kode bersama (pekerja, helper 3D, material) hanya ditulis sekali di
+`common.js` / `worker.js` dan di-cache browser untuk semua halaman — halaman
+utama turun dari ±43 KB jadi ±7 KB, halaman proses dari ±39 KB jadi ±2,5 KB.
+
 Desain 3D interaktif (Three.js) pagar keliling untuk tanah **25 × 8 m**:
 
 - Lebar depan 8 m menghadap jalan (selatan), kedalaman 25 m ke belakang
