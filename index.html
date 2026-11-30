@@ -41,6 +41,10 @@
   th,td{border-bottom:1px solid #dde5ec;padding:6px 8px;text-align:left}
   td.r,th.r{text-align:right;white-space:nowrap}
   tr.tot td{font-weight:800;background:#f2f7fb}
+  .sheet h2.mt{margin-top:22px}
+  table.cmp th{background:#12283e;color:#ffd166}
+  table.cmp td.win{font-weight:700;color:#177245}
+  .verdict{font-size:13px;line-height:1.55;background:#eef7f0;border:1px solid #bfe3c8;border-radius:10px;padding:10px 12px;margin-top:10px}
   .close{float:right}
   #fallback{display:none;position:fixed;inset:0;background:#0e1620;color:#ffd166;z-index:50;
     align-items:center;justify-content:center;text-align:center;padding:30px;font-size:15px;line-height:1.6}
@@ -107,6 +111,33 @@
     <h2>Rincian Biaya — Pagar 25 × 8 m</h2>
     <div class="note">Estimasi BAHAN saja, harga kasar Jawa Timur 2026. Belum termasuk upah tukang (biasanya +30–40% dari bahan untuk pagar tembok). Volume dihitung dari model 3D ini dan berubah mengikuti slider tinggi pagar.</div>
     <table id="rabTable"></table>
+
+    <h2 class="mt">Perbandingan: Tembok Semen vs Batako</h2>
+    <div class="note">Dihitung termasuk pasir + semennya (bukan bahan panelnya saja). Patokan: semen Rp68.000/sak 50 kg, pasir Rp280.000/m³ (sama dengan RAB di atas); geotextile roll 150 gr 4×50 m Rp1.883.500/roll = Rp9.418/m² (harga Shopee Geotexindo, dicek 1 Des 2026); batako 30×13×10 cm Rp1.900/biji. Koefisien pasangan/plester batako: SNI 6897 &amp; SNI 2837.</div>
+
+    <table class="cmp">
+      <tr><th>Per m² dinding</th><th class="r">Tembok Semen</th><th class="r">Batako 30×13×10</th></tr>
+      <tr><td>Semen inti</td><td class="r">20,5 kg</td><td class="r">15,16 kg</td></tr>
+      <tr><td>Pasir inti</td><td class="r">0,028 m³</td><td class="r">0,036 m³</td></tr>
+      <tr><td>Semen finishing (plester + aci)</td><td class="r">+14,1 kg</td><td class="r">+19,0 kg</td></tr>
+      <tr><td>Pasir finishing</td><td class="r">+0,026 m³</td><td class="r">+0,048 m³</td></tr>
+      <tr><td><b>Total semen</b></td><td class="r"><b>34,5 kg</b></td><td class="r"><b>34,1 kg</b></td></tr>
+      <tr><td><b>Total pasir</b></td><td class="r win"><b>0,054 m³</b></td><td class="r"><b>0,084 m³</b></td></tr>
+      <tr><td>Biaya semen + pasir</td><td class="r win">Rp62.160</td><td class="r">Rp70.062</td></tr>
+      <tr><td>Bahan utama</td><td class="r">Geotextile roll Rp18.835 + kawat ram Rp19.800</td><td class="r">Batako Rp43.779</td></tr>
+      <tr class="tot"><td>Total dinding jadi / m²</td><td class="r">Rp100.795</td><td class="r">Rp113.841</td></tr>
+    </table>
+
+    <table class="cmp" style="margin-top:14px">
+      <tr><th>Total panel pagar — 84 m²</th><th class="r">Tembok Semen</th><th class="r">Batako</th></tr>
+      <tr><td>Semen total</td><td class="r">2.900 kg / 58 sak</td><td class="r">2.869 kg / 57,4 sak</td></tr>
+      <tr><td>Pasir total</td><td class="r win">4,57 m³</td><td class="r">7,09 m³</td></tr>
+      <tr><td>Biaya semen + pasir</td><td class="r win">Rp5.223.771</td><td class="r">Rp5.887.869</td></tr>
+      <tr><td>Bahan utama</td><td class="r win">Rp3.246.789</td><td class="r">Rp3.679.078</td></tr>
+      <tr class="tot"><td>Total panel</td><td class="r">Rp8.470.560</td><td class="r">Rp9.566.947</td></tr>
+    </table>
+
+    <div class="verdict"><b>Kesimpulan:</b> tembok semen lebih murah <b>Rp1.096.387</b> untuk panel pagar ini. Semennya hampir sama (campuran panel 1 : 2 itu kaya semen, tapi lapisannya tipis 3 cm) — beda utamanya di pasir: batako butuh <b>56% pasir lebih banyak</b> karena pasangan + plester dua sisi. Pondasi, sloof, kolom, dan balok cor 1 : 2 : 3 sama persis di kedua opsi (semen ±44 sak, pasir ±6,3 m³, split ±2,1 m³, batu ±7,5 m³), jadi tidak mengubah perbandingan ini.</div>
   </div>
 </div>
 
