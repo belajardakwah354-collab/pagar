@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kerangka Pagar 3D — Tulangan, Kawat Ram &amp; Lapisan Panel (25 × 8 m)</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0e1620}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+  .panel{position:fixed;top:12px;left:12px;width:302px;max-height:calc(100vh - 24px);overflow-y:auto;
+    background:rgba(13,24,38,.92);color:#eaf2f8;border-radius:14px;padding:14px 16px;z-index:10;
+    box-shadow:0 8px 30px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+  .panel h1{font-size:17px;line-height:1.25;margin-bottom:2px}
+  .panel .sub{font-size:12px;color:#9fc3dd;margin-bottom:10px}
+  .panel h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#ffd166;margin:12px 0 6px}
+  .row{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:3px 0}
+  .row label{cursor:pointer}
+  .row input[type=checkbox]{width:16px;height:16px;accent-color:#ffd166;cursor:pointer}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  button,.btnlink{background:#1d3a56;color:#eaf2f8;border:1px solid #35608a;border-radius:8px;
+    padding:6px 10px;font-size:12.5px;cursor:pointer;text-decoration:none;display:inline-block}
+  button:hover,.btnlink:hover{background:#28507a}
+  button.gold{background:#ffd166;color:#20303f;border-color:#ffd166;font-weight:700}
+  input[type=range]{width:120px;accent-color:#ffd166}
+  .mix{font-size:12.5px;line-height:1.55;background:#12283e;border-radius:10px;padding:8px 10px;margin-top:4px}
+  .mix b{color:#ffd166}
+  .warn{font-size:12px;line-height:1.5;background:#3d2b12;border:1px solid #8a6a25;border-radius:10px;padding:8px 10px;color:#ffe1a1}
+  #badge{position:fixed;top:12px;right:12px;z-index:10;background:rgba(13,24,38,.9);color:#eaf2f8;
+    border-radius:12px;padding:10px 14px;font-size:12.5px;line-height:1.5;max-width:290px}
+  #badge b{color:#ffd166}
+  #fallback{display:none;position:fixed;inset:0;background:#0e1620;color:#ffd166;z-index:50;
+    align-items:center;justify-content:center;text-align:center;padding:30px;font-size:15px;line-height:1.6}
+  @media(max-width:640px){.panel{width:252px}#badge{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div class="panel">
+  <h1>🦴 Rancangan Kerangka Pagar</h1>
+  <div class="sub">Detail 1 bidang pagar + kerangka keliling tanah 25 × 8 m. Tinggi total pagar <b>1,8 m</b> dari tanah.</div>
+
+  <h3>Mode</h3>
+  <div class="btns">
+    <button class="gold" id="btnDetail">Detail 1 Bidang</button>
+    <button class="gold" id="btnKeliling">Kerangka Keliling</button>
+  </div>
+
+  <h3>Lapisan Panel — Ledakkan</h3>
+  <div class="row"><label>Geser pisah: <b id="expVal">0%</b></label>
+  <input type="range" id="expSlider" min="0" max="100" step="1" value="55"></div>
+
+  <h3>Tampilkan</h3>
+  <div class="row"><label for="tRebar">Tulangan besi (Ø10 + begel Ø6)</label><input type="checkbox" id="tRebar" checked></div>
+  <div class="row"><label for="tXray">Beton transparan (X-ray)</label><input type="checkbox" id="tXray" checked></div>
+  <div class="row"><label for="tRam">Kawat ram</label><input type="checkbox" id="tRam" checked></div>
+  <div class="row"><label for="tLayers">Lapisan panel (kain–semen)</label><input type="checkbox" id="tLayers" checked></div>
+  <div class="row"><label for="tLabel">Label nama bagian</label><input type="checkbox" id="tLabel" checked></div>
+
+  <h3>Tinggi Pagar: Total 1,8 m</h3>
+  <div class="mix">
+    Pondasi batu: 0,45 m <b>di dalam tanah</b><br>
+    Sloof cor: 0,20 m<br>
+    Bidang panel: 1,35 m<br>
+    Balok atas cor: 0,15 m<br>
+    Topi pagar: 0,10 m<br>
+    <b>Total di atas tanah: 1,80 m</b><br><br>
+    Umumnya pagar rumah 1,5–2 m.
+    Buat panel tipis ini batas amannya
+    <b>1,8 m</b> — di atas itu kolom harus
+    lebih rapat / lebih besar.
+  </div>
+
+  <h3>Penyempurnaan dari Desain Awal</h3>
+  <div class="warn">Di halaman ini kerangkanya ditambah <b>balok atas cor 12×15</b> yang mengikat semua ujung kolom. Kolom jadi terikat di bawah (sloof) DAN di atas — kerangka jauh lebih kaku, tidak goyang. Di desain awal belum ada balok ini.</div>
+
+  <h3>Tulangan</h3>
+  <div class="mix">
+    Kolom 15×15: <b>4 besi Ø10</b> memanjang<br>
+    Sloof 15×20 &amp; balok 12×15: <b>4 besi Ø10</b><br>
+    Begel: <b>Ø6 tiap 15 cm</b><br>
+    Kawat ram: galvanis, lubang 2,5 cm,<br>
+    diikat kawat bendrat ke kolom &amp; sloof<br><br>
+    <i>Catatan: besi di gambar digambar lebih besar dari aslinya supaya kelihatan.</i>
+  </div>
+
+  <div class="btns" style="margin-top:12px">
+    <a class="btnlink" href="index.html">← Kembali ke Pagar Utuh 3D</a>
+  </div>
+</div>
+
+<div id="badge">Geser slider <b>Ledakkan</b> buat melihat susunan panel: kain–semen luar, <b>kawat ram (tulangan)</b> di tengah, kain–semen dalam.<br>Putar: seret • Zoom: scroll / cubit</div>
+
+<div id="fallback"><div>Gagal memuat library 3D (CDN).<br>Cek koneksi internet lalu refresh halaman ini.</div></div>
+
+<script type="importmap">
+{"imports":{
+  "three":"https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+setTimeout(()=>{ if(!window.__kerangkaReady) document.getElementById('fallback').style.display='flex'; }, 9000);
+
+const app=document.getElementById('app');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+app.appendChild(renderer.domElement);
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9fc7e8);
+scene.fog=new THREE.Fog(0x9fc7e8,80,180);
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,400);
+camera.position.set(4.6,2.6,5.2);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,0.9,0); controls.enableDamping=true;
+controls.maxPolarAngle=Math.PI*0.52;
+
+scene.add(new THREE.HemisphereLight(0xdff2ff,0x5d7a4a,0.95));
+const sun=new THREE.DirectionalLight(0xfff3d6,1.6);
+sun.position.set(10,16,8); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-20; sun.shadow.camera.right=20;
+sun.shadow.camera.top=20; sun.shadow.camera.bottom=-20; sun.shadow.camera.far=60;
+scene.add(sun);
+
+/* ---- material ---- */
+const concMat =new THREE.MeshStandardMaterial({color:0xc9c9c2,roughness:.9,transparent:true,opacity:.32});
+const concSolid=new THREE.MeshStandardMaterial({color:0xbdbdb4,roughness:.9});
+const stoneMat=new THREE.MeshStandardMaterial({color:0x7d7468,roughness:1});
+const rebarMat=new THREE.MeshStandardMaterial({color:0xb3542e,roughness:.5,metalness:.65});
+const begelMat=new THREE.MeshStandardMaterial({color:0x8a8f96,roughness:.45,metalness:.7});
+const ramMat  =new THREE.LineBasicMaterial({color:0x2e3944});
+const fabricMat=new THREE.MeshStandardMaterial({color:0xd8d2c2,roughness:.85,side:THREE.DoubleSide});
+const fabricMat2=new THREE.MeshStandardMaterial({color:0xcac2ae,roughness:.85,side:THREE.DoubleSide});
+const steelMat=new THREE.MeshStandardMaterial({color:0x2f3b46,roughness:.45,metalness:.7});
+const groundMat=new THREE.MeshStandardMaterial({color:0x77a356,roughness:1});
+const soilMat=new THREE.MeshStandardMaterial({color:0x8a6f4d,roughness:1});
+
+function box(w,h,d,mat,x,y,z,parent){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true;
+  (parent||scene).add(m); return m;
+}
+function cyl(r,h,mat,x,y,z,parent,axis='y'){
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,10),mat);
+  if(axis==='x') m.rotation.z=Math.PI/2;
+  if(axis==='z') m.rotation.x=Math.PI/2;
+  m.position.set(x,y,z); m.castShadow=true; (parent||scene).add(m); return m;
+}
+function makeLabel(text,scale=1){
+  const c=document.createElement('canvas'); c.width=640; c.height=128;
+  const g=c.getContext('2d');
+  g.fillStyle='rgba(10,25,40,.9)'; g.beginPath(); g.roundRect(6,14,628,100,26); g.fill();
+  g.strokeStyle='#ffd166'; g.lineWidth=5; g.stroke();
+  g.fillStyle='#fff'; g.font='bold 47px Segoe UI, sans-serif';
+  g.textAlign='center'; g.textBaseline='middle'; g.fillText(text,320,66);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
+  sp.scale.set(3.1*scale,0.62*scale,1); sp.renderOrder=99; return sp;
+}
+function labelAt(parent,text,x,y,z,scale=1){
+  const lb=makeLabel(text,scale); lb.position.set(x,y,z); parent.add(lb); return lb;
+}
+/* ring begel persegi dari 4 silinder tipis; w,d = ukuran luar ring, di bidang XZ pada ketinggian y */
+function begel(parent,x,y,z,w,d,r=0.006,mat=begelMat){
+  const g=new THREE.Group();
+  cyl(r,d,mat,-w/2,0,0,g,'z'); cyl(r,d,mat,w/2,0,0,g,'z');
+  cyl(r,w,mat,0,0,-d/2,g,'x'); cyl(r,w,mat,0,0,d/2,g,'x');
+  g.position.set(x,y,z); parent.add(g); return g;
+}
+/* grid kawat ram: bidang lebar w tinggi h, lubang s */
+function ramGrid(w,h,s=0.125){
+  const pts=[];
+  for(let x=-w/2;x<=w/2+0.001;x+=s){ pts.push(new THREE.Vector3(x,-h/2,0),new THREE.Vector3(x,h/2,0)); }
+  for(let y=-h/2;y<=h/2+0.001;y+=s){ pts.push(new THREE.Vector3(-w/2,y,0),new THREE.Vector3(w/2,y,0)); }
+  return new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),ramMat);
+}
+/* ================= DETAIL 1 BIDANG ================= */
+const detailGroup=new THREE.Group(); scene.add(detailGroup);
+const dRebar=new THREE.Group(), dRam=new THREE.Group(), dLabels=new THREE.Group(), dLayers=new THREE.Group();
+detailGroup.add(dRebar,dRam,dLabels,dLayers);
+const BAY=2.8, COLX=BAY/2;
+{
+  const grass=new THREE.Mesh(new THREE.PlaneGeometry(60,60),groundMat);
+  grass.rotation.x=-Math.PI/2; grass.position.y=-0.46; grass.receiveShadow=true; detailGroup.add(grass);
+  const soil=box(7,0.03,3.4,soilMat,0,-0.015,0,detailGroup);
+  // pondasi batu menerus (tertanam, permukaan tanah di y=0)
+  box(BAY+0.6,0.45,0.5,stoneMat,0,-0.225,0,detailGroup);
+  labelAt(dLabels,'Pondasi batu — tertanam 45 cm',-2.9,-0.22,0,0.72);
+  // sloof 15x20
+  box(BAY+0.6,0.2,0.15,concMat,0,0.1,0,detailGroup);
+  labelAt(dLabels,'Sloof cor 15×20 — 1:2:3',-2.9,0.32,0,0.72);
+  // tulangan sloof: 4 besi memanjang + begel tiap 20 cm
+  [-0.045,0.045].forEach(dz=>[-0.05,0.05].forEach(dy=>{
+    cyl(0.011,BAY+0.5,rebarMat,0,0.1+dy,dz,dRebar,'x');
+  }));
+  for(let x=-BAY/2+0.1;x<=BAY/2-0.05;x+=0.2){
+    const b=begel(dRebar,x,0.1,0,0.17,0.1,0.005); b.rotation.z=Math.PI/2;
+  }
+  // kolom 15x15 di kedua ujung + tulangannya
+  [-COLX,COLX].forEach(cx=>{
+    box(0.15,1.8,0.15,concMat,cx,0.9,0,detailGroup);
+    [-0.04,0.04].forEach(dx=>[-0.04,0.04].forEach(dz=>{
+      cyl(0.011,2.05,rebarMat,cx+dx,0.78,dz,dRebar,'y'); // stek masuk pondasi s/d balok atas
+    }));
+    for(let y=0.12;y<=1.66;y+=0.15) begel(dRebar,cx,y,0,0.105,0.105,0.005);
+    // stek / kawat pengikat panel ke kolom
+    [0.5,0.9,1.3].forEach(y=>{
+      cyl(0.005,0.16,rebarMat,cx+(cx<0?0.13:-0.13),y,0,dRebar,'x');
+    });
+  });
+  labelAt(dLabels,'Kolom cor 15×15',-2.55,1.2,0,0.72);
+  labelAt(dLabels,'Besi Ø10 — 4 batang',-1.4,2.12,0,0.72);
+  labelAt(dLabels,'Begel Ø6 tiap 15 cm',0.55,0.42,0.55,0.66);
+  // balok atas 12x15 (pengikat ujung kolom)
+  box(BAY+0.6,0.15,0.12,concMat,0,1.625,0,detailGroup);
+  [-0.03,0.03].forEach(dz=>[-0.04,0.04].forEach(dy=>{
+    cyl(0.011,BAY+0.5,rebarMat,0,1.625+dy,dz,dRebar,'x');
+  }));
+  for(let x=-BAY/2+0.1;x<=BAY/2-0.05;x+=0.2){
+    const b=begel(dRebar,x,1.625,0,0.12,0.08,0.005); b.rotation.z=Math.PI/2;
+  }
+  labelAt(dLabels,'Balok atas cor 12×15',2.75,1.66,0,0.72);
+  // topi pagar
+  box(BAY+0.7,0.1,0.26,new THREE.MeshStandardMaterial({color:0x8f8f88,roughness:.9}),0,1.75,0,detailGroup);
+  labelAt(dLabels,'Topi pagar',2.75,1.98,0,0.66);
+  // garis ukuran tinggi total
+  const dg=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(2.15,0,0),new THREE.Vector3(2.15,1.8,0)]);
+  const dl=new THREE.Line(dg,new THREE.LineDashedMaterial({color:0xff5533,dashSize:.12,gapSize:.08}));
+  dl.computeLineDistances(); dLabels.add(dl);
+  labelAt(dLabels,'TINGGI TOTAL 1,8 m',2.15,2.14,0,0.8);
+}
+/* lapisan panel (bisa di-ledakkan) */
+const PANEL_W=BAY-0.15, PANEL_H=1.35, PANEL_Y=0.2+PANEL_H/2;
+const layerLuar=new THREE.Group(), layerDalam=new THREE.Group();
+{
+  const luar=box(PANEL_W,PANEL_H,0.012,fabricMat,0,0,0,layerLuar);
+  const lb1=makeLabel('Kain geotekstil + semen — LUAR',0.62); lb1.position.set(0,PANEL_H/2+0.22,0); layerLuar.add(lb1);
+  layerLuar.position.set(0,PANEL_Y,0.012); dLayers.add(layerLuar);
+  const ram=ramGrid(PANEL_W,PANEL_H,0.125); ram.position.set(0,PANEL_Y,0); dRam.add(ram);
+  const lb2=makeLabel('KAWAT RAM — tulangan panel',0.62); lb2.position.set(0,PANEL_Y-PANEL_H/2-0.24,0.02); dLabels.add(lb2);
+  const dalam=box(PANEL_W,PANEL_H,0.012,fabricMat2,0,0,0,layerDalam);
+  const lb3=makeLabel('Kain geotekstil + semen — DALAM',0.62); lb3.position.set(0,-PANEL_H/2-0.22,0); layerDalam.add(lb3);
+  layerDalam.position.set(0,PANEL_Y,-0.012); dLayers.add(layerDalam);
+}
+function applyExplode(){
+  const e=parseInt(document.getElementById('expSlider').value)/100;
+  document.getElementById('expVal').textContent=document.getElementById('expSlider').value+'%';
+  layerLuar.position.z=0.012+e*0.6;
+  layerDalam.position.z=-0.012-e*0.6;
+}
+document.getElementById('expSlider').addEventListener('input',applyExplode);
+
+/* ================= KERANGKA KELILING 25 × 8 ================= */
+const perimGroup=new THREE.Group(); perimGroup.visible=false; scene.add(perimGroup);
+const pRebar=new THREE.Group(), pRam=new THREE.Group(), pLabels=new THREE.Group();
+perimGroup.add(pRebar,pRam,pLabels);
+{
+  const grass=new THREE.Mesh(new THREE.PlaneGeometry(220,220),groundMat);
+  grass.rotation.x=-Math.PI/2; grass.position.y=-0.46; grass.receiveShadow=true; perimGroup.add(grass);
+  const soil=new THREE.Mesh(new THREE.PlaneGeometry(8,25),soilMat);
+  soil.rotation.x=-Math.PI/2; soil.position.y=-0.44; soil.receiveShadow=true; perimGroup.add(soil);
+  const road=box(60,0.02,6,new THREE.MeshStandardMaterial({color:0x3a3f45,roughness:1}),0,-0.45,17.6,perimGroup,false);
+  const RUNS=[
+    {a:[-4,12.5],b:[0.25,12.5]},{a:[-4,-12.5],b:[4,-12.5]},
+    {a:[-4,-12.5],b:[-4,12.5]},{a:[4,-12.5],b:[4,12.5]},
+  ];
+  const colSet=new Map();
+  RUNS.forEach(r=>{
+    const dx=r.b[0]-r.a[0], dz=r.b[1]-r.a[1], len=Math.hypot(dx,dz);
+    const rotY=Math.atan2(dx,dz)+Math.PI/2, cx=(r.a[0]+r.b[0])/2, cz=(r.a[1]+r.b[1])/2;
+    const f=box(len,0.45,0.5,stoneMat,cx,-0.225,cz,perimGroup); f.rotation.y=rotY;
+    const s=box(len,0.2,0.15,concSolid,cx,0.1,cz,perimGroup); s.rotation.y=rotY;
+    const bk=box(len,0.15,0.12,concSolid,cx,1.625,cz,perimGroup); bk.rotation.y=rotY;
+    // tulangan sloof sederhana: 4 batang memanjang (kotak tipis)
+    [-0.04,0.04].forEach(dz2=>[-0.05,0.05].forEach(dy=>{
+      const b=box(len,0.018,0.018,rebarMat,cx,0.1+dy,cz,pRebar); b.rotation.y=rotY; b.translateZ(dz2);
+    }));
+    const nSeg=Math.max(1,Math.round(len/2.8)), seg=len/nSeg;
+    for(let i=0;i<=nSeg;i++){
+      const t=i/nSeg, x=r.a[0]+dx*t, z=r.a[1]+dz*t;
+      colSet.set(x.toFixed(2)+','+z.toFixed(2),[x,z]);
+      if(i<nSeg){
+        const px=r.a[0]+dx*(i+0.5)/nSeg, pz=r.a[1]+dz*(i+0.5)/nSeg;
+        const ram=ramGrid(seg-0.15,1.35,0.3);
+        ram.position.set(px,0.875,pz); ram.rotation.y=rotY; pRam.add(ram);
+      }
+    }
+  });
+  colSet.forEach(([x,z])=>{
+    box(0.15,1.8,0.15,concSolid,x,0.9,z,perimGroup);
+    [-0.04,0.04].forEach(dx=>[-0.04,0.04].forEach(dz=>cyl(0.01,1.8,rebarMat,x+dx,0.9,z+dz,pRebar,'y')));
+    box(0.24,0.1,0.26,new THREE.MeshStandardMaterial({color:0x8f8f88,roughness:.9}),x,1.75,z,perimGroup);
+  });
+  // tiang gerbang
+  [0.25,3.75].forEach(x=>box(0.2,1.95,0.2,concSolid,x,0.975,12.5,perimGroup));
+  labelAt(pLabels,'Depan 8 m — gerbang 3,5 m',0,2.6,12.5,0.9);
+  labelAt(pLabels,'Sisi 25 m',-5.2,1.2,0,0.9);
+  labelAt(pLabels,'Tinggi 1,8 m',4.9,2.2,12.5,0.85);
+}
+
+/* ================= UI ================= */
+function applyToggles(){
+  const xray=document.getElementById('tXray').checked;
+  concMat.opacity=xray?0.32:1.0; concMat.depthWrite=!xray; concMat.needsUpdate=true;
+  const rb=document.getElementById('tRebar').checked;
+  dRebar.visible=rb; pRebar.visible=rb;
+  const rm=document.getElementById('tRam').checked;
+  dRam.visible=rm; pRam.visible=rm;
+  dLayers.visible=document.getElementById('tLayers').checked;
+  const lb=document.getElementById('tLabel').checked;
+  dLabels.visible=lb; pLabels.visible=lb;
+  [layerLuar,layerDalam].forEach(g=>g.children.forEach(o=>{ if(o.isSprite) o.visible=lb; }));
+}
+['tRebar','tXray','tRam','tLayers','tLabel'].forEach(id=>
+  document.getElementById(id).addEventListener('change',applyToggles));
+function setMode(detail){
+  detailGroup.visible=detail; perimGroup.visible=!detail;
+  if(detail){ camera.position.set(4.6,2.6,5.2); controls.target.set(0,0.9,0); }
+  else{ camera.position.set(17,13,27); controls.target.set(0,0.8,0); }
+}
+document.getElementById('btnDetail').addEventListener('click',()=>setMode(true));
+document.getElementById('btnKeliling').addEventListener('click',()=>setMode(false));
+applyExplode(); applyToggles();
+window.__kerangkaReady=true;
+
+function animate(){
+  requestAnimationFrame(animate);
+  controls.update(); renderer.render(scene,camera);
+}
+animate();
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
