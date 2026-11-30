@@ -23,6 +23,14 @@ Desain 3D interaktif (Three.js) pagar keliling untuk tanah **25 × 8 m**:
 - Hitungan bahan otomatis (semen, pasir, split, batu, besi, geotekstil, kawat ram)
 - Modal **Rincian Biaya**: estimasi bahan, harga kasar Jawa Timur 2026
 
+## Tombol PLAY di halaman utama
+
+Di halaman utama ada tombol **▶ PLAY** besar: sekali klik, dua pekerja animasi
+membangun pagar keliling 25 × 8 m tahap demi tahap dari awal (gali pondasi →
+pondasi batu → sloof + kolom cor → bentang kawat ram → tempel panel → topi +
+gerbang), mengikuti garis bangun keliling tanah. Tombol ⏹ di panel bawah
+mengembalikan tampilan ke pagar jadi.
+
 ## Halaman kerangka (`kerangka.html`)
 
 3D khusus rancangan kerangka: detail 1 bidang (pondasi, sloof, kolom, balok atas —

@@ -49,6 +49,20 @@
   #fallback{display:none;position:fixed;inset:0;background:#0e1620;color:#ffd166;z-index:50;
     align-items:center;justify-content:center;text-align:center;padding:30px;font-size:15px;line-height:1.6}
   @media(max-width:640px){.panel{width:250px}#badge{display:none}}
+  #playOverlay{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:20;text-align:center}
+  #btnPlayProses{width:92px;height:92px;border-radius:50%;border:3px solid #fff;background:#e63946;color:#fff;
+    font-size:38px;cursor:pointer;box-shadow:0 10px 34px rgba(0,0,0,.5);padding:0}
+  #btnPlayProses:hover{background:#ff4d5e;transform:scale(1.05)}
+  #playOverlay .cap{margin-top:8px;background:rgba(13,24,38,.92);color:#fff;border-radius:99px;
+    padding:6px 14px;font-size:13px;font-weight:700;display:inline-block}
+  #prosesUI{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:20;
+    max-width:680px;width:94%;background:rgba(13,24,38,.94);color:#eaf2f8;border:1px solid #ffd166;
+    border-radius:14px;padding:12px 16px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+  #prosesUI .t{font-size:16.5px;font-weight:800;color:#ffd166}
+  #prosesUI .d{font-size:12.5px;line-height:1.5;margin:2px 0 8px}
+  #pBarWrap{height:8px;background:#24405c;border-radius:99px;overflow:hidden;margin-bottom:9px}
+  #pBar{height:100%;width:0%;background:#ffd166}
+  #btnStopProses{background:#e63946;border-color:#e63946;color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -139,6 +153,18 @@
 
     <div class="verdict"><b>Kesimpulan:</b> tembok semen lebih murah <b>Rp1.096.387</b> untuk panel pagar ini. Semennya hampir sama (campuran panel 1 : 2 itu kaya semen, tapi lapisannya tipis 3 cm) — beda utamanya di pasir: batako butuh <b>56% pasir lebih banyak</b> karena pasangan + plester dua sisi. Pondasi, sloof, kolom, dan balok cor 1 : 2 : 3 sama persis di kedua opsi (semen ±44 sak, pasir ±6,3 m³, split ±2,1 m³, batu ±7,5 m³), jadi tidak mengubah perbandingan ini.</div>
   </div>
+</div>
+
+<div id="playOverlay">
+  <button id="btnPlayProses" title="Putar proses pembuatan dari awal">▶</button><br>
+  <span class="cap">PLAY — Lihat Proses Pembuatan dari Awal</span>
+</div>
+
+<div id="prosesUI">
+  <div class="t" id="pStageTitle">Proses Pembuatan</div>
+  <div class="d" id="pStageDesc">—</div>
+  <div id="pBarWrap"><div id="pBar"></div></div>
+  <button id="btnStopProses">⏹ Berhenti — Kembali ke Pagar Jadi</button>
 </div>
 
 <div id="fallback"><div>Gagal memuat library 3D (CDN).<br>Cek koneksi internet lalu refresh halaman ini.</div></div>
@@ -483,6 +509,7 @@ document.getElementById('btnRab').addEventListener('click',()=>document.getEleme
 document.getElementById('btnCloseRab').addEventListener('click',()=>document.getElementById('rabModal').classList.remove('open'));
 document.getElementById('rabModal').addEventListener('click',e=>{ if(e.target.id==='rabModal') e.target.classList.remove('open'); });
 document.getElementById('hSlider').addEventListener('input',e=>{
+  if(window.__prosesActive && window.__stopProses) window.__stopProses();
   const H=parseFloat(e.target.value);
   document.getElementById('hVal').textContent=H.toFixed(1).replace('.',',')+' m';
   buildFence(H);
@@ -491,10 +518,187 @@ document.getElementById('hSlider').addEventListener('input',e=>{
 buildFence(1.8);
 window.__pagarReady=true;
 
+/* ============ MODE PLAY: PROSES PEMBUATAN KELILING ============ */
+const PWM={ wood:new THREE.MeshStandardMaterial({color:0xb08954,roughness:.9}),
+  bucket:new THREE.MeshStandardMaterial({color:0x35608a,roughness:.6}),
+  helmet:new THREE.MeshStandardMaterial({color:0xffc61a,roughness:.5}) };
+function cylP(r,h,mat,x,y,z,parent,axis='y',r2){
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(r2!==undefined?r2:r,r,h,12),mat);
+  if(axis==='x') m.rotation.z=Math.PI/2;
+  if(axis==='z') m.rotation.x=Math.PI/2;
+  m.position.set(x,y,z); m.castShadow=true; (parent||scene).add(m); return m;
+}
+function makeWorkerP(shirtColor,pantsColor){
+  const g=new THREE.Group();
+  const shirt=new THREE.MeshStandardMaterial({color:shirtColor,roughness:.85});
+  const pants=new THREE.MeshStandardMaterial({color:pantsColor,roughness:.85});
+  const skin=new THREE.MeshStandardMaterial({color:0xe8b98d,roughness:.8});
+  function leg(side){ const p=new THREE.Group(); p.position.set(0.11*side,0.82,0); g.add(p);
+    box(0.13,0.8,0.15,pants,0,-0.4,0,p); box(0.14,0.07,0.26,M.steel,0,-0.79,0.04,p); return p; }
+  const legL=leg(-1), legR=leg(1);
+  const torsoG=new THREE.Group(); torsoG.position.y=0.82; g.add(torsoG);
+  box(0.46,0.6,0.24,shirt,0,0.31,0,torsoG);
+  const headG=new THREE.Group(); headG.position.y=0.68; torsoG.add(headG);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.13,14,12),skin);
+  head.position.y=0.08; head.castShadow=true; headG.add(head);
+  const helm=new THREE.Mesh(new THREE.SphereGeometry(0.145,14,8,0,Math.PI*2,0,Math.PI/2),PWM.helmet);
+  helm.position.y=0.11; helm.castShadow=true; headG.add(helm);
+  cylP(0.17,0.02,PWM.helmet,0,0.11,0,headG);
+  function arm(side){ const p=new THREE.Group(); p.position.set(0.28*side,0.55,0); torsoG.add(p);
+    box(0.1,0.42,0.11,shirt,0,-0.21,0,p);
+    const f=new THREE.Group(); f.position.y=-0.42; p.add(f);
+    box(0.09,0.38,0.1,skin,0,-0.19,0,f); return {p,f}; }
+  const armL=arm(-1), armR=arm(1);
+  const tools={};
+  const shovel=new THREE.Group();
+  cylP(0.02,0.75,PWM.wood,0,-0.3,0,shovel); box(0.16,0.2,0.03,M.steel,0,-0.72,0,shovel);
+  shovel.position.set(0,-0.4,0.06); armR.f.add(shovel); tools.shovel=shovel;
+  const trowel=new THREE.Group();
+  box(0.05,0.12,0.02,PWM.wood,0,-0.05,0,trowel); box(0.13,0.16,0.015,M.steel,0,-0.2,0,trowel);
+  trowel.position.set(0,-0.4,0.05); armR.f.add(trowel); tools.trowel=trowel;
+  const hammer=new THREE.Group();
+  cylP(0.018,0.3,PWM.wood,0,-0.12,0,hammer); box(0.16,0.06,0.06,M.steel,0,-0.28,0,hammer);
+  hammer.position.set(0,-0.4,0.05); armR.f.add(hammer); tools.hammer=hammer;
+  const bucketT=new THREE.Group();
+  cylP(0.13,0.24,PWM.bucket,0,-0.18,0,bucketT,'y',0.1);
+  bucketT.position.set(0,-0.4,0.05); armL.f.add(bucketT); tools.bucket=bucketT;
+  Object.values(tools).forEach(t=>t.visible=false);
+  g.visible=false; scene.add(g);
+  return {g,torsoG,headG,armL,armR,legL,legR,tools,
+    target:new THREE.Vector3(0,0,14), face:0, action:'idle', phase:Math.random()*6};
+}
+const PW1=makeWorkerP(0xd9534f,0x2b3a67), PW2=makeWorkerP(0x2e7d5b,0x4a3728);
+PW1.g.position.set(-2,0,14); PW2.g.position.set(2,0,14);
+const pWorkers=[PW1,PW2];
+function setToolP(w,name){ Object.entries(w.tools).forEach(([k,t])=>t.visible=(k===name)); }
+function poseP(w,t){
+  const a=w.action, ph=w.phase, s=Math.sin;
+  const moving=w.g.position.distanceTo(w.target)>0.15;
+  if(moving){ w.legL.rotation.x=s(t*7+ph)*0.55; w.legR.rotation.x=-s(t*7+ph)*0.55; }
+  else if(a==='dig'){ w.legL.rotation.x=-0.3; w.legR.rotation.x=0.35; }
+  else { w.legL.rotation.x=0.04*s(t*1.3+ph); w.legR.rotation.x=-0.04*s(t*1.3+ph); }
+  w.g.position.y=moving?Math.abs(s(t*7+ph))*0.04:0;
+  w.torsoG.rotation.x=0.03*s(t*1.3+ph);
+  w.armL.p.rotation.set(0.06*s(t*1.3+ph),0,0.1); w.armR.p.rotation.set(-0.06*s(t*1.3+ph),0,-0.1);
+  w.armL.f.rotation.x=-0.15; w.armR.f.rotation.x=-0.15; w.headG.rotation.x=0;
+  if(a==='dig'){ w.torsoG.rotation.x=0.5+0.22*s(t*2.3+ph);
+    w.armR.p.rotation.x=-1.35+0.45*s(t*2.3+ph); w.armL.p.rotation.x=-1.15+0.45*s(t*2.3+ph); }
+  else if(a==='lift'){ w.torsoG.rotation.x=0.3+0.28*s(t*1.5+ph);
+    w.armR.p.rotation.x=-0.8+0.3*s(t*1.5+ph); w.armL.p.rotation.x=-0.8+0.3*s(t*1.5+ph); }
+  else if(a==='pour'){ w.torsoG.rotation.x=0.18;
+    w.armL.p.rotation.x=-2.2+0.15*s(t*1.6+ph); w.armL.f.rotation.x=-0.9; w.armR.p.rotation.x=-0.5; }
+  else if(a==='hold'){ w.armL.p.rotation.x=-1.5+0.05*s(t*2+ph); w.armR.p.rotation.x=-1.5-0.05*s(t*2+ph);
+    w.armL.f.rotation.x=-0.1; w.armR.f.rotation.x=-0.1; w.torsoG.rotation.x=0.08; }
+  else if(a==='press'){ w.torsoG.rotation.x=0.22;
+    w.armL.p.rotation.x=-1.25+0.18*s(t*3+ph); w.armR.p.rotation.x=-1.25+0.18*s(t*3+2); }
+  else if(a==='trowel'){ w.torsoG.rotation.x=0.16;
+    w.armR.p.rotation.x=-1.1+0.32*s(t*3.4+ph); w.armR.f.rotation.x=-0.45+0.3*Math.cos(t*3.4+ph); }
+  else if(a==='staple'){ w.torsoG.rotation.x=0.1; w.armL.p.rotation.x=-1.5;
+    w.armR.p.rotation.x=-1.6+0.5*Math.max(0,s(t*4.5+ph)); w.armR.f.rotation.x=-0.3; }
+  else if(a==='thumbsup'){ w.armR.p.rotation.x=-3.05; w.armR.f.rotation.x=-0.2;
+    w.armL.p.rotation.z=0.5; w.headG.rotation.x=0.12*s(t*2.4+ph); }
+}
+const PDUR=8, PSTAGES=[
+ {t:'Tahap 1 — Persiapan & Gali Pondasi', d:'Pekerja mengukur dan menggali pondasi menerus keliling tanah: lebar 50 cm, dalam 45 cm.', a1:'dig', a2:'dig', tool1:'shovel', tool2:'shovel'},
+ {t:'Tahap 2 — Pasang Batu Pondasi', d:'Batu belah disusun keliling pakai adukan 1 semen : 4 pasir.', a1:'lift', a2:'trowel', tool1:null, tool2:'trowel'},
+ {t:'Tahap 3 — Sloof & Kolom Cor', d:'Sloof dan kolom dicor 1 semen : 2 pasir : 3 split, air ±½ dari semen. Tulangannya besi Ø10 + begel Ø6.', a1:'hold', a2:'pour', tool1:null, tool2:'bucket'},
+ {t:'Tahap 4 — Bentang Kawat Ram', d:'Kawat ram galvanis dibentangkan antar kolom dan diikat — ini tulangan panelnya.', a1:'staple', a2:'hold', tool1:'hammer', tool2:null},
+ {t:'Tahap 5 — Tempel Panel Kain–Semen', d:'Kain geotekstil dicelup adonan 1 semen : 2 pasir, ditempel di kedua sisi kawat ram, ditekan rata.', a1:'press', a2:'hold', tool1:null, tool2:null},
+ {t:'Tahap 6 — Balok Atas, Topi & Gerbang — Selesai! 🎉', d:'Topi pagar dipasang, gerbang geser terpasang. Pagar keliling 25 × 8 m jadi — tinggal plester luar + cat anti-UV.', a1:'thumbsup', a2:'thumbsup', tool1:null, tool2:null},
+];
+const PTOTAL=PDUR*PSTAGES.length;
+let pActive=false, pT=0, pStage=-1;
+const pClock=new THREE.Clock();
+const _fv=new THREE.Vector3();
+function revealG(group,frac){
+  if(!group) return; group.visible=true;
+  const n=group.children.length, k=Math.ceil(frac*n);
+  group.children.forEach((c,i)=>c.visible=i<k);
+}
+function hideG(group){ if(!group) return; group.visible=true; group.children.forEach(c=>c.visible=false); }
+function fullG(group){ revealG(group,1); }
+function frontPos(group){
+  if(!group) return null;
+  for(let i=group.children.length-1;i>=0;i--){
+    if(group.children[i].visible){ group.children[i].getWorldPosition(_fv); return _fv; }
+  }
+  return null;
+}
+function applyPStage(idx,p){
+  const G=layerGroups;
+  if(idx===0){ hideG(G.found); hideG(G.cor); hideG(G.mesh); hideG(G.panel); hideG(G.coping); if(gateMesh) gateMesh.visible=false;
+    PW1.target.set(-3+6*p,0,13.6); PW1.face=Math.PI;
+    PW2.target.set(-4.9,0,11-18*p); PW2.face=Math.PI/2; return; }
+  if(idx===1){ revealG(G.found,easeF(p)); hideG(G.cor); hideG(G.mesh); hideG(G.panel); hideG(G.coping); }
+  if(idx===2){ fullG(G.found); revealG(G.cor,easeF(p)); hideG(G.mesh); hideG(G.panel); hideG(G.coping); }
+  if(idx===3){ fullG(G.found); fullG(G.cor); revealG(G.mesh,easeF(p)); hideG(G.panel); hideG(G.coping); }
+  if(idx===4){ fullG(G.found); fullG(G.cor); fullG(G.mesh); revealG(G.panel,easeF(p)); hideG(G.coping); }
+  if(idx===5){ fullG(G.found); fullG(G.cor); fullG(G.mesh); fullG(G.panel); revealG(G.coping,segF(p,0,0.6));
+    if(gateMesh) gateMesh.visible=p>0.45;
+    PW1.target.set(-0.9,0,13.9); PW1.face=0; PW2.target.set(1.2,0,13.9); PW2.face=0; return; }
+  const grp=[null,G.found,G.cor,G.mesh,G.panel][idx];
+  const f=frontPos(grp);
+  if(f){
+    const out=new THREE.Vector3(f.x,0,f.z);
+    if(out.lengthSq()<0.1) out.set(0,0,1); out.normalize();
+    const tan=new THREE.Vector3(-out.z,0,out.x);
+    PW1.target.copy(f).addScaledVector(out,0.95).addScaledVector(tan,-0.85); PW1.target.y=0;
+    PW2.target.copy(f).addScaledVector(out,0.95).addScaledVector(tan,0.85); PW2.target.y=0;
+    PW1.face=Math.atan2(f.x-PW1.target.x, f.z-PW1.target.z);
+    PW2.face=Math.atan2(f.x-PW2.target.x, f.z-PW2.target.z);
+  }
+}
+function easeF(v){ v=Math.max(0,Math.min(1,v)); return v*v*(3-2*v); }
+function segF(v,a,b){ return Math.max(0,Math.min(1,(v-a)/(b-a))); }
+function onPStage(idx){
+  const s=PSTAGES[idx];
+  document.getElementById('pStageTitle').textContent=s.t;
+  document.getElementById('pStageDesc').textContent=s.d;
+  PW1.action=s.a1; PW2.action=s.a2; setToolP(PW1,s.tool1); setToolP(PW2,s.tool2);
+}
+function startProses(){
+  pActive=true; window.__prosesActive=true; pT=0; pStage=-1;
+  document.getElementById('playOverlay').style.display='none';
+  document.getElementById('prosesUI').style.display='block';
+  pWorkers.forEach(w=>w.g.visible=true);
+  gateOpen=false;
+  camera.position.set(17,13,26); controls.target.set(0,0.8,0);
+}
+function stopProses(){
+  pActive=false; window.__prosesActive=false;
+  document.getElementById('playOverlay').style.display='block';
+  document.getElementById('prosesUI').style.display='none';
+  pWorkers.forEach(w=>w.g.visible=false);
+  Object.values(layerGroups).forEach(gr=>{ if(gr) gr.children.forEach(c=>c.visible=true); });
+  if(gateMesh) gateMesh.visible=true;
+  applyLayers();
+}
+window.__stopProses=stopProses;
+document.getElementById('btnPlayProses').addEventListener('click',startProses);
+document.getElementById('btnStopProses').addEventListener('click',stopProses);
+window.__prosesTick=function(){
+  const dt=Math.min(pClock.getDelta(),0.05), t=pClock.elapsedTime;
+  if(!pActive) return;
+  pT=(pT+dt)%PTOTAL;
+  const idx=Math.floor(pT/PDUR), p=(pT%PDUR)/PDUR;
+  if(idx!==pStage){ pStage=idx; onPStage(idx); }
+  applyPStage(idx,p);
+  document.getElementById('pBar').style.width=(pT/PTOTAL*100)+'%';
+  pWorkers.forEach(w=>{
+    const k=1-Math.exp(-3.2*dt);
+    w.g.position.lerp(w.target,k);
+    let da=w.face-w.g.rotation.y;
+    while(da>Math.PI) da-=Math.PI*2; while(da<-Math.PI) da+=Math.PI*2;
+    w.g.rotation.y+=da*k;
+    poseP(w,t);
+  });
+};
+
 /* ============ LOOP ============ */
 function animate(){
   requestAnimationFrame(animate);
-  if(gateMesh){
+  if(window.__prosesTick) window.__prosesTick();
+  if(gateMesh && !window.__prosesActive){
     const target=gateOpen?-(GATE.x1-GATE.x0-0.3):0;
     gateX += (target-gateX)*0.06;
     gateMesh.position.x=(GATE.x0+GATE.x1)/2 + gateX;
