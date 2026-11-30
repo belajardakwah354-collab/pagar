@@ -143,6 +143,24 @@ const envGroup = new THREE.Group(); scene.add(envGroup);
   box(0.09,0.5,0.11,M.skin,-0.29,1.12,0,p); box(0.09,0.5,0.11,M.skin,0.29,1.12,0,p);
   p.position.set(-1.6,0,14.6); envGroup.add(p);
   const lb=makeLabel('orang 1,7 m',0.8); lb.position.set(-1.6,2.15,14.6); envGroup.add(lb);
+  // 2 KUBANGAN ASLI di dalam tanah (posisi & ukuran PERKIRAAN dari foto satelit —
+  // Semut belum ukur presisi; gampang digeser/diubah begitu ada ukuran asli)
+  const pondWater=new THREE.MeshStandardMaterial({color:0x476b2a,roughness:.12,metalness:.05,transparent:true,opacity:.94});
+  const pondDeep=new THREE.MeshStandardMaterial({color:0x2e2418,roughness:1});
+  const pondRim=new THREE.MeshStandardMaterial({color:0x77613f,roughness:1});
+  function pond(cx,cz,w,d,label){
+    const g=new THREE.Group();
+    box(w+0.5,0.05,d+0.5,pondDeep,cx,0.012,cz,g,false);            // dasar gelap cekungan
+    box(w,0.055,d,pondWater,cx,0.03,cz,g,false);                    // air keruh hijau
+    box(w+0.55,0.09,0.28,pondRim,cx,0.045,cz-d/2-0.12,g);           // tepian tanah
+    box(w+0.55,0.09,0.28,pondRim,cx,0.045,cz+d/2+0.12,g);
+    box(0.28,0.09,d+0.5,pondRim,cx-w/2-0.12,0.045,cz,g);
+    box(0.28,0.09,d+0.5,pondRim,cx+w/2+0.12,0.045,cz,g);
+    const tg=makeLabel(label,0.72); tg.position.set(cx,0.65,cz); g.add(tg);
+    envGroup.add(g); return g;
+  }
+  pond(0.5,-7.8,4.2,6.0,'KUBANGAN 1 ±6×4 m');
+  pond(-0.5,6.8,4.2,6.0,'KUBANGAN 2 ±6×4 m');
 }
 
 /* ============ GARIS UKURAN ============ */
