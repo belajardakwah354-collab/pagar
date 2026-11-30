@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagar 3D — Tanah 25 × 8 m (Geotekstil + Cor)</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0e1620}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+  .panel{position:fixed;top:12px;left:12px;width:300px;max-height:calc(100vh - 24px);overflow-y:auto;
+    background:rgba(13,24,38,.92);color:#eaf2f8;border-radius:14px;padding:14px 16px;z-index:10;
+    box-shadow:0 8px 30px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+  .panel h1{font-size:17px;line-height:1.25;margin-bottom:2px}
+  .panel .sub{font-size:12px;color:#9fc3dd;margin-bottom:10px}
+  .panel h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#ffd166;margin:12px 0 6px}
+  .row{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:3px 0}
+  .row label{cursor:pointer}
+  .row input[type=checkbox]{width:16px;height:16px;accent-color:#ffd166;cursor:pointer}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  button{background:#1d3a56;color:#eaf2f8;border:1px solid #35608a;border-radius:8px;
+    padding:6px 10px;font-size:12.5px;cursor:pointer}
+  button:hover{background:#28507a}
+  button.gold{background:#ffd166;color:#20303f;border-color:#ffd166;font-weight:700}
+  input[type=range]{width:130px;accent-color:#ffd166}
+  .mix{font-size:12.5px;line-height:1.5;background:#12283e;border-radius:10px;padding:8px 10px;margin-top:4px}
+  .mix b{color:#ffd166}
+  .stat{font-size:12.5px;line-height:1.55}
+  .stat b{color:#8be0a4}
+  .warn{font-size:12px;line-height:1.5;background:#3d2b12;border:1px solid #8a6a25;border-radius:10px;padding:8px 10px;color:#ffe1a1}
+  #badge{position:fixed;top:12px;right:12px;z-index:10;background:rgba(13,24,38,.9);color:#eaf2f8;
+    border-radius:12px;padding:10px 14px;font-size:12.5px;line-height:1.5;max-width:280px}
+  #badge b{color:#ffd166}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:30}
+  .modal.open{display:flex}
+  .sheet{background:#fff;color:#1c2b3a;border-radius:14px;max-width:620px;width:92%;max-height:86vh;overflow-y:auto;padding:22px 24px}
+  .sheet h2{font-size:18px;margin-bottom:4px}
+  .sheet .note{font-size:12px;color:#5a6b7a;margin-bottom:10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border-bottom:1px solid #dde5ec;padding:6px 8px;text-align:left}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  tr.tot td{font-weight:800;background:#f2f7fb}
+  .close{float:right}
+  #fallback{display:none;position:fixed;inset:0;background:#0e1620;color:#ffd166;z-index:50;
+    align-items:center;justify-content:center;text-align:center;padding:30px;font-size:15px;line-height:1.6}
+  @media(max-width:640px){.panel{width:250px}#badge{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div class="panel">
+  <h1>🏡 Pagar Keliling 3D</h1>
+  <div class="sub">Tanah <b>25 × 8 m</b> — depan 8 m menghadap jalan (selatan), panjang 25 m ke belakang. Keliling 66 m, gerbang geser 3,5 m.</div>
+
+  <h3>Tinggi Pagar</h3>
+  <div class="row"><label>Tinggi: <b id="hVal">1,8 m</b></label>
+  <input type="range" id="hSlider" min="1.5" max="2.2" step="0.1" value="1.8"></div>
+
+  <h3>Lapisan Konstruksi</h3>
+  <div class="row"><label for="tFound">Pondasi batu menerus</label><input type="checkbox" id="tFound" checked></div>
+  <div class="row"><label for="tCor">Sloof + kolom cor</label><input type="checkbox" id="tCor" checked></div>
+  <div class="row"><label for="tPanel">Panel geotekstil–semen</label><input type="checkbox" id="tPanel" checked></div>
+  <div class="row"><label for="tMesh">Kawat ram (tulangan panel)</label><input type="checkbox" id="tMesh" checked></div>
+  <div class="row"><label for="tCoping">Topi pagar</label><input type="checkbox" id="tCoping" checked></div>
+  <div class="row"><label for="tDim">Garis ukuran</label><input type="checkbox" id="tDim" checked></div>
+  <div class="row"><label for="tEnv">Jalan, pohon &amp; orang (skala)</label><input type="checkbox" id="tEnv" checked></div>
+
+  <h3>Tampilan</h3>
+  <div class="btns">
+    <button data-view="sudut">Sudut</button>
+    <button data-view="depan">Depan</button>
+    <button data-view="samping">Samping</button>
+    <button data-view="atas">Atas</button>
+  </div>
+  <div class="btns" style="margin-top:8px">
+    <button class="gold" id="btnGate">🚪 Buka / Tutup Gerbang</button>
+    <button class="gold" id="btnRab">💰 Rincian Biaya</button>
+  </div>
+
+  <h3>Takaran yang Benar</h3>
+  <div class="mix">
+    <b>Cor</b> (sloof, kolom, ambang gerbang):<br>
+    1 semen : 2 pasir : 3 split<br>
+    Air ±0,5 dari semen (20–25 L / sak 50 kg)<br><br>
+    <b>Panel kain</b> (celup + lapis penguat):<br>
+    1 semen : 2 pasir — <b>pasirnya yang 2</b><br>
+    Air 0,40–0,45 dari berat semen<br><br>
+    <b>Plester penutup luar</b>: 1 semen : 3 pasir
+  </div>
+
+  <h3>Hitungan Bahan (otomatis)</h3>
+  <div class="stat" id="stats">—</div>
+
+  <h3>Catatan Penting</h3>
+  <div class="warn">Geotekstil itu plastik (polipropilena) — <b>tidak tahan UV</b>. Wajib ditutup plester 1:3 di sisi luar + dicat, kalau tidak 1–2 tahun jadi rapuh kena matahari. Kainnya juga tidak menyerap adonan seperti kain katun, jadi kawat ram di tengah panel yang memegang kekuatan tariknya.</div>
+</div>
+
+<div id="badge">Panel: kain geotekstil dicelup adonan <b>1 semen : 2 pasir</b>, diperkuat kawat ram, diapit kolom cor <b>1 : 2 : 3</b> tiap ±2,8 m.<br>Putar: seret • Zoom: scroll / cubit</div>
+
+<div class="modal" id="rabModal">
+  <div class="sheet">
+    <button class="close" id="btnCloseRab">✕ Tutup</button>
+    <h2>Rincian Biaya — Pagar 25 × 8 m</h2>
+    <div class="note">Estimasi BAHAN saja, harga kasar Jawa Timur 2026. Belum termasuk upah tukang (biasanya +30–40% dari bahan untuk pagar tembok). Volume dihitung dari model 3D ini dan berubah mengikuti slider tinggi pagar.</div>
+    <table id="rabTable"></table>
+  </div>
+</div>
+
+<div id="fallback"><div>Gagal memuat library 3D (CDN).<br>Cek koneksi internet lalu refresh halaman ini.</div></div>
+
+<script type="importmap">
+{"imports":{
+  "three":"https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+window.addEventListener('error', e=>{ if(String(e.message||'').includes('three')) document.getElementById('fallback').style.display='flex'; }, true);
+setTimeout(()=>{ if(!window.__pagarReady) document.getElementById('fallback').style.display='flex'; }, 9000);
+
+/* ============ RENDERER / SCENE ============ */
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9fc7e8);
+scene.fog = new THREE.Fog(0x9fc7e8, 70, 160);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 400);
+camera.position.set(17,13,26);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0,0.8,0);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI*0.495;
+
+scene.add(new THREE.HemisphereLight(0xdff2ff, 0x5d7a4a, 0.95));
+const sun = new THREE.DirectionalLight(0xfff3d6, 1.6);
+sun.position.set(18,26,14);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-24; sun.shadow.camera.right=24;
+sun.shadow.camera.top=24; sun.shadow.camera.bottom=-24;
+sun.shadow.camera.far=80;
+scene.add(sun);
+
+/* ============ TEKSTUR PROSEDURAL ============ */
+function canvasTex(size, draw, repeat){
+  const c=document.createElement('canvas'); c.width=c.height=size;
+  draw(c.getContext('2d'), size);
+  const t=new THREE.CanvasTexture(c);
+  t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(repeat,repeat);
+  t.anisotropy=4; return t;
+}
+const texGrass = canvasTex(256,(g,s)=>{
+  g.fillStyle='#6da354'; g.fillRect(0,0,s,s);
+  for(let i=0;i<2600;i++){ g.fillStyle=`rgba(${40+Math.random()*40|0},${110+Math.random()*60|0},40,.5)`;
+    g.fillRect(Math.random()*s, Math.random()*s, 2, 4+Math.random()*4); }
+},30);
+const texSoil = canvasTex(256,(g,s)=>{
+  g.fillStyle='#8a6f4d'; g.fillRect(0,0,s,s);
+  for(let i=0;i<1600;i++){ g.fillStyle=`rgba(${90+Math.random()*70|0},${70+Math.random()*50|0},40,.55)`;
+    g.beginPath(); g.arc(Math.random()*s,Math.random()*s,1+Math.random()*3,0,7); g.fill(); }
+},10);
+const texFabric = canvasTex(256,(g,s)=>{
+  g.fillStyle='#b9b3a4'; g.fillRect(0,0,s,s);
+  g.strokeStyle='rgba(90,85,70,.55)'; g.lineWidth=2;
+  for(let i=0;i<=s;i+=16){ g.beginPath(); g.moveTo(i,0); g.lineTo(i,s); g.stroke();
+    g.beginPath(); g.moveTo(0,i); g.lineTo(s,i); g.stroke(); }
+  for(let i=0;i<900;i++){ g.fillStyle='rgba(120,115,95,.35)';
+    g.fillRect(Math.random()*s,Math.random()*s,3,3); }
+},3);
+const texCement = canvasTex(256,(g,s)=>{
+  g.fillStyle='#a7a7a2'; g.fillRect(0,0,s,s);
+  for(let i=0;i<2200;i++){ const v=140+Math.random()*50|0;
+    g.fillStyle=`rgba(${v},${v},${v-4},.4)`; g.fillRect(Math.random()*s,Math.random()*s,2,2); }
+},2);
+const texStone = canvasTex(256,(g,s)=>{
+  g.fillStyle='#7d7468'; g.fillRect(0,0,s,s);
+  for(let r=0;r<4;r++) for(let cix=0;cix<3;cix++){
+    const x=cix*86+(r%2)*30, y=r*64;
+    g.fillStyle=`rgb(${115+Math.random()*30|0},${105+Math.random()*25|0},${92+Math.random()*20|0})`;
+    g.beginPath(); g.roundRect(x+4,y+4,78,56,16); g.fill();
+    g.strokeStyle='rgba(50,45,38,.7)'; g.lineWidth=3; g.stroke(); }
+},6);
+
+/* ============ MATERIAL ============ */
+const M = {
+  grass:  new THREE.MeshStandardMaterial({map:texGrass, roughness:1}),
+  soil:   new THREE.MeshStandardMaterial({map:texSoil, roughness:1}),
+  found:  new THREE.MeshStandardMaterial({map:texStone, roughness:.95}),
+  cor:    new THREE.MeshStandardMaterial({map:texCement, color:0xcfcfc9, roughness:.9}),
+  corDark:new THREE.MeshStandardMaterial({map:texCement, color:0x9d9d97, roughness:.9}),
+  panel:  new THREE.MeshStandardMaterial({map:texFabric, color:0xd8d2c2, roughness:.85}),
+  mesh:   new THREE.LineBasicMaterial({color:0x3c4650, transparent:true, opacity:.75}),
+  steel:  new THREE.MeshStandardMaterial({color:0x2f3b46, roughness:.45, metalness:.7}),
+  steelBlue:new THREE.MeshStandardMaterial({color:0x35608a, roughness:.4, metalness:.55}),
+  road:   new THREE.MeshStandardMaterial({color:0x3a3f45, roughness:1}),
+  walk:   new THREE.MeshStandardMaterial({map:texCement, color:0xbfbfb9, roughness:1}),
+  trunk:  new THREE.MeshStandardMaterial({color:0x6d4c2f, roughness:1}),
+  leaf:   new THREE.MeshStandardMaterial({color:0x4e8a3f, roughness:1}),
+  skin:   new THREE.MeshStandardMaterial({color:0xe8b98d, roughness:.8}),
+  shirt:  new THREE.MeshStandardMaterial({color:0xd9534f, roughness:.8}),
+  pants:  new THREE.MeshStandardMaterial({color:0x2b3a67, roughness:.8}),
+  lamp:   new THREE.MeshStandardMaterial({color:0xffd166, emissive:0xffb52e, emissiveIntensity:.9}),
+};
+function box(w,h,d,mat,x,y,z,parent,shadow=true){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z); m.castShadow=shadow; m.receiveShadow=true;
+  (parent||scene).add(m); return m;
+}
+function makeLabel(text, scale=1){
+  const c=document.createElement('canvas'); c.width=512; c.height=128;
+  const g=c.getContext('2d');
+  g.fillStyle='rgba(10,25,40,.88)'; g.beginPath(); g.roundRect(6,14,500,100,26); g.fill();
+  g.strokeStyle='#ffd166'; g.lineWidth=5; g.stroke();
+  g.fillStyle='#fff'; g.font='bold 56px Segoe UI, sans-serif';
+  g.textAlign='center'; g.textBaseline='middle'; g.fillText(text,256,66);
+  const t=new THREE.CanvasTexture(c);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t, transparent:true, depthTest:false}));
+  sp.scale.set(3.4*scale, 0.85*scale, 1); sp.renderOrder=99; return sp;
+}
+/* ============ LINGKUNGAN ============ */
+const envGroup = new THREE.Group(); scene.add(envGroup);
+{ // tanah di luar kavling
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(220,220), M.grass);
+  g.rotation.x = -Math.PI/2; g.position.y = -0.42; g.receiveShadow = true; envGroup.add(g);
+  // tanah kavling 8 x 25 (permukaan tanah asli, pondasi tertanam di bawahnya)
+  const soil = new THREE.Mesh(new THREE.PlaneGeometry(8,25), M.soil);
+  soil.rotation.x = -Math.PI/2; soil.position.y = 0.001; soil.receiveShadow = true; envGroup.add(soil);
+  // jalan di depan (selatan, z > 14) + trotoar
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(60,6), M.road);
+  road.rotation.x = -Math.PI/2; road.position.set(0,-0.40,17.6); road.receiveShadow = true; envGroup.add(road);
+  const walk = new THREE.Mesh(new THREE.PlaneGeometry(60,1.8), M.walk);
+  walk.rotation.x = -Math.PI/2; walk.position.set(0,-0.40,13.9); walk.receiveShadow = true; envGroup.add(walk);
+  for(let x=-27;x<=27;x+=4){ const s=box(2,0.02,0.18,new THREE.MeshStandardMaterial({color:0xf5f5f0}),x,0.02-0.40,17.6,envGroup,false); s.castShadow=false; }
+  // pohon di luar pagar
+  function tree(x,z,s=1){
+    const t=new THREE.Group();
+    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.09*s,0.13*s,1.4*s,8),M.trunk);
+    trunk.position.y=0.7*s; trunk.castShadow=true; t.add(trunk);
+    [[0,2,-0.4,1.05],[0.55,1.6,0.25,0.8],[-0.55,1.7,-0.2,0.75]].forEach(p=>{
+      const f=new THREE.Mesh(new THREE.SphereGeometry(p[3]*s,10,8),M.leaf);
+      f.position.set(p[0]*s,p[1]*s,(p[2])*s); f.castShadow=true; t.add(f); });
+    t.position.set(x,-0.4,z); envGroup.add(t);
+  }
+  tree(-7,14.5,1.15); tree(7.5,15,0.95); tree(-6.5,-6,1.05); tree(6.8,-11,0.9);
+  // orang skala 1,7 m di depan gerbang
+  const p=new THREE.Group();
+  const legL=box(0.13,0.8,0.15,M.pants,-0.11,0.4,0,p); const legR=box(0.13,0.8,0.15,M.pants,0.11,0.4,0,p);
+  box(0.46,0.62,0.24,M.shirt,0,1.11,0,p);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.14,14,12),M.skin);
+  head.position.y=1.57; head.castShadow=true; p.add(head);
+  box(0.09,0.5,0.11,M.skin,-0.29,1.12,0,p); box(0.09,0.5,0.11,M.skin,0.29,1.12,0,p);
+  p.position.set(-1.6,0,14.6); envGroup.add(p);
+  const lb=makeLabel('orang 1,7 m',0.8); lb.position.set(-1.6,2.15,14.6); envGroup.add(lb);
+}
+
+/* ============ GARIS UKURAN ============ */
+const dimGroup = new THREE.Group(); scene.add(dimGroup);
+function dimLine(a,b,label,labelPos){
+  const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]);
+  const line=new THREE.Line(geo,new THREE.LineDashedMaterial({color:0xff5533,dashSize:.35,gapSize:.2,linewidth:2}));
+  line.computeLineDistances(); dimGroup.add(line);
+  [a,b].forEach(p=>{ const s=new THREE.Mesh(new THREE.SphereGeometry(0.07,8,8),new THREE.MeshBasicMaterial({color:0xff5533}));
+    s.position.set(...p); dimGroup.add(s); });
+  const lb=makeLabel(label,0.95); lb.position.set(...labelPos); dimGroup.add(lb);
+}
+dimLine([-4,0.15,13.6],[4,0.15,13.6],'8 m',[0,0.75,13.6]);            // lebar depan
+dimLine([-5.1,0.15,-12.5],[-5.1,0.15,12.5],'25 m',[-5.1,0.75,0]);     // kedalaman sisi
+dimLine([4.7,0,12.5],[4.7,1.8,12.5],'1,8 m',[4.7,2.25,12.5]);         // tinggi (diupdate saat slider berubah)
+const dimHeightLine = dimGroup.children[dimGroup.children.length-3];
+
+/* ============ BANGUN PAGAR ============ */
+// Sisi panel (gerbang menempati x 0,25..3,75 di sisi depan z=+12,5)
+const RUNS = [
+  {a:[-4,12.5],  b:[0.25,12.5]},   // depan kiri gerbang
+  {a:[-4,-12.5], b:[4,-12.5]},     // belakang
+  {a:[-4,-12.5], b:[-4,12.5]},     // kiri
+  {a:[4,-12.5],  b:[4,12.5]},      // kanan
+];
+const GATE = {x0:0.25, x1:3.75, z:12.5};
+let fenceGroup=null, gateMesh=null, gateOpen=false, gateX=0, stats=null;
+const layerGroups={};
+
+function buildFence(H){
+  if(fenceGroup){ scene.remove(fenceGroup); fenceGroup.traverse(o=>{ if(o.geometry) o.geometry.dispose(); }); }
+  fenceGroup=new THREE.Group(); scene.add(fenceGroup);
+  ['found','cor','panel','mesh','coping'].forEach(k=>{ layerGroups[k]=new THREE.Group(); fenceGroup.add(layerGroups[k]); });
+
+  const colPos=new Map(); // kunci "x,z" -> [x,z]
+  const addCol=(x,z)=>colPos.set(x.toFixed(2)+','+z.toFixed(2),[x,z]);
+  const panels=[]; // {cx,cz,len,rotY}
+  let wallLen=0;
+
+  RUNS.forEach(r=>{
+    const dx=r.b[0]-r.a[0], dz=r.b[1]-r.a[1];
+    const len=Math.hypot(dx,dz); wallLen+=len;
+    const rotY=Math.atan2(dx,dz)+Math.PI/2; // rotasi panel agar searah sisi
+    const nSeg=Math.max(1,Math.round(len/2.8));
+    const seg=len/nSeg;
+    // pondasi + sloof menerus per sisi
+    const cx=(r.a[0]+r.b[0])/2, cz=(r.a[1]+r.b[1])/2;
+    const f=box(len,0.45,0.5,M.found,cx,-0.225,cz,layerGroups.found); f.rotation.y=rotY;
+    const s=box(len,0.2,0.15,M.cor,cx,0.1,cz,layerGroups.cor); s.rotation.y=rotY;
+    for(let i=0;i<=nSeg;i++){
+      const t=i/nSeg, x=r.a[0]+dx*t, z=r.a[1]+dz*t; addCol(x,z);
+      if(i<nSeg){
+        const px=r.a[0]+dx*(i+0.5)/nSeg, pz=r.a[1]+dz*(i+0.5)/nSeg;
+        panels.push({cx:px,cz:pz,len:seg,rotY});
+      }
+    }
+  });
+  // ambang cor di bawah gerbang + rel geser
+  box(GATE.x1-GATE.x0,0.12,0.4,M.corDark,(GATE.x0+GATE.x1)/2,0.06,GATE.z,layerGroups.cor);
+  const rail=box(GATE.x1-GATE.x0+2.6,0.05,0.08,M.steel,(GATE.x0+GATE.x1)/2-0.6,0.145,GATE.z,layerGroups.cor);
+
+  // kolom praktis 15x15
+  colPos.forEach(([x,z])=>{ box(0.15,H,0.15,M.cor,x,H/2,z,layerGroups.cor); });
+  // tiang gerbang 20x20 + lampu pagar
+  [GATE.x0,GATE.x1].forEach(x=>{
+    box(0.2,H+0.15,0.2,M.corDark,x,(H+0.15)/2,GATE.z,layerGroups.cor);
+    box(0.3,0.06,0.3,M.corDark,x,H+0.18,GATE.z,layerGroups.cor);
+    const lamp=new THREE.Mesh(new THREE.SphereGeometry(0.075,10,8),M.lamp);
+    lamp.position.set(x,H+0.3,GATE.z); lamp.castShadow=true; layerGroups.cor.add(lamp);
+  });
+
+  // panel geotekstil + kawat ram + topi
+  const panelH = H-0.2-0.1;
+  panels.forEach(p=>{
+    const w=p.len-0.15;
+    const m=box(w,panelH,0.03,M.panel,p.cx,0.2+panelH/2,p.cz,layerGroups.panel); m.rotation.y=p.rotY;
+    // grid kawat ram di kedua muka panel
+    const pts=[];
+    for(let gx=-w/2;gx<=w/2+0.001;gx+=0.25){ pts.push(new THREE.Vector3(gx,-panelH/2,0),new THREE.Vector3(gx,panelH/2,0)); }
+    for(let gy=-panelH/2;gy<=panelH/2+0.001;gy+=0.25){ pts.push(new THREE.Vector3(-w/2,gy,0),new THREE.Vector3(w/2,gy,0)); }
+    [-0.021,0.021].forEach(off=>{
+      const lg=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),M.mesh);
+      lg.position.set(p.cx,0.2+panelH/2,p.cz); lg.rotation.y=p.rotY;
+      lg.translateZ(off); layerGroups.mesh.add(lg);
+    });
+    const cp=box(w+0.15,0.08,0.24,M.corDark,p.cx,H-0.04,p.cz,layerGroups.coping); cp.rotation.y=p.rotY;
+  });
+
+  // gerbang geser rangka baja + kawat ram
+  gateMesh=new THREE.Group();
+  const gw=GATE.x1-GATE.x0, gh=H-0.25;
+  const frame=new THREE.Group();
+  box(gw,0.06,0.05,M.steel,0,gh/2,0,frame); box(gw,0.06,0.05,M.steel,0,-gh/2,0,frame);
+  box(0.06,gh,0.05,M.steel,-gw/2+0.03,0,0,frame); box(0.06,gh,0.05,M.steel,gw/2-0.03,0,0,frame);
+  box(0.05,gh,0.04,M.steel,0,0,0,frame);
+  const infill=new THREE.Mesh(new THREE.PlaneGeometry(gw-0.1,gh-0.1),
+    new THREE.MeshStandardMaterial({map:texFabric,color:0x8fa8bd,roughness:.6,metalness:.3,side:THREE.DoubleSide,transparent:true,opacity:.92}));
+  infill.castShadow=true; frame.add(infill);
+  gateMesh.add(frame);
+  gateMesh.position.set((GATE.x0+GATE.x1)/2, 0.2+gh/2, GATE.z+0.09);
+  fenceGroup.add(gateMesh);
+  gateX=0;
+
+  /* ===== hitungan bahan ===== */
+  const nKol=colPos.size;
+  const panelArea=panels.reduce((s,p)=>s+(p.len-0.15)*panelH,0);
+  const volCorSloof=wallLen*0.15*0.2 + (GATE.x1-GATE.x0)*0.4*0.12;
+  const volCorKol=nKol*0.15*0.15*H + 2*0.2*0.2*(H+0.15);
+  const volCor=volCorSloof+volCorKol;
+  const volPanelMortar=panelArea*0.03*1.1;
+  const volFound=wallLen*0.16; // penampang trapesium rata-rata 0,16 m2
+  // beton 1:2:3 per m3: semen 371 kg, pasir 0,44 m3, split 0,66 m3
+  // mortar panel 1:2 per m3: semen 620 kg, pasir 0,86 m3
+  // pasangan pondasi batu 1:4 per m3: semen 110 kg, pasir 0.5 m3
+  const semenKg = volCor*371 + volPanelMortar*620 + volFound*110;
+  const pasirM3 = volCor*0.44 + volPanelMortar*0.86 + volFound*0.5;
+  const splitM3 = volCor*0.66;
+  const geoM2 = panelArea*2*1.1;
+  const ramM2 = panelArea*1.1;
+  const besiM = wallLen*4 + nKol*(4*H) + wallLen/0.2*0.6 + nKol*(H/0.15)*0.5;
+  stats={H,wallLen,nKol,nPanel:panels.length,panelArea,volCor,volFound,geoM2,ramM2,
+    semenSak:semenKg/50, semenKg, pasirM3, splitM3, batuM3:volFound*0.75, besiBtg:besiM/12};
+  renderStats(); renderRab();
+  applyLayers();
+}
+
+function rp(n){ return 'Rp'+Math.round(n).toLocaleString('id-ID'); }
+function renderStats(){
+  document.getElementById('stats').innerHTML =
+    `Panjang pagar tembok: <b>${stats.wallLen.toFixed(1)} m</b> (+ gerbang 3,5 m)<br>`+
+    `Kolom cor: <b>${stats.nKol} buah</b> • Panel: <b>${stats.nPanel} bidang</b><br>`+
+    `Luas panel: <b>${stats.panelArea.toFixed(1)} m²</b><br>`+
+    `Geotekstil (2 lapis): <b>${stats.geoM2.toFixed(0)} m²</b><br>`+
+    `Kawat ram: <b>${stats.ramM2.toFixed(0)} m²</b><br>`+
+    `Semen total: <b>${Math.ceil(stats.semenSak)} sak</b> (50 kg)<br>`+
+    `Pasir: <b>${stats.pasirM3.toFixed(1)} m³</b> • Split: <b>${stats.splitM3.toFixed(1)} m³</b><br>`+
+    `Batu pondasi: <b>${stats.batuM3.toFixed(1)} m³</b> • Besi: <b>${Math.ceil(stats.besiBtg)} batang</b>`;
+}
+function renderRab(){
+  const items=[
+    ['Kain geotekstil non-woven 300 gr', stats.geoM2, 'm²', 13000],
+    ['Semen 50 kg (cor + panel + pondasi)', Math.ceil(stats.semenSak), 'sak', 68000],
+    ['Pasir (cor + plester + pasangan)', stats.pasirM3, 'm³', 280000],
+    ['Split / kerikil cor', stats.splitM3, 'm³', 320000],
+    ['Batu belah pondasi', stats.batuM3, 'm³', 280000],
+    ['Kawat ram / kawat ayam galvanis', stats.ramM2, 'm²', 18000],
+    ['Besi beton Ø10 + Ø6 (rata-rata)', Math.ceil(stats.besiBtg), 'batang', 55000],
+    ['Gerbang geser besi 3,5 m (jadi)', 1, 'unit', 4500000],
+    ['Cat luar anti-UV + acian penutup', stats.panelArea, 'm²', 25000],
+    ['Bekisting, paku, kawat bendrat, dll', 1, 'lot', 1500000],
+  ];
+  let sub=0, rows='';
+  items.forEach(it=>{
+    const tot=it[1]*it[3]; sub+=tot;
+    rows+=`<tr><td>${it[0]}</td><td class="r">${(Math.round(it[1]*10)/10).toLocaleString('id-ID')} ${it[2]}</td><td class="r">${rp(it[3])}</td><td class="r">${rp(tot)}</td></tr>`;
+  });
+  const cad=sub*0.05;
+  rows+=`<tr><td colspan="3">Subtotal bahan</td><td class="r">${rp(sub)}</td></tr>`;
+  rows+=`<tr><td colspan="3">Cadangan 5%</td><td class="r">${rp(cad)}</td></tr>`;
+  rows+=`<tr class="tot"><td colspan="3">TOTAL BAHAN (± per meter lari: ${rp((sub+cad)/66)})</td><td class="r">${rp(sub+cad)}</td></tr>`;
+  document.getElementById('rabTable').innerHTML =
+    `<tr><th>Item</th><th class="r">Volume</th><th class="r">Harga satuan</th><th class="r">Jumlah</th></tr>`+rows;
+}
+
+/* ============ UI ============ */
+function applyLayers(){
+  if(!fenceGroup) return;
+  layerGroups.found.visible=document.getElementById('tFound').checked;
+  layerGroups.cor.visible=document.getElementById('tCor').checked;
+  layerGroups.panel.visible=document.getElementById('tPanel').checked;
+  layerGroups.mesh.visible=document.getElementById('tMesh').checked;
+  layerGroups.coping.visible=document.getElementById('tCoping').checked;
+  dimGroup.visible=document.getElementById('tDim').checked;
+  envGroup.visible=document.getElementById('tEnv').checked;
+}
+['tFound','tCor','tPanel','tMesh','tCoping','tDim','tEnv'].forEach(id=>
+  document.getElementById(id).addEventListener('change',applyLayers));
+
+const views={ sudut:[17,13,26], depan:[0,3,32], samping:[30,4,0], atas:[0,38,0.01] };
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+  const v=views[b.dataset.view]; camera.position.set(...v); controls.target.set(0,0.8,0);
+}));
+document.getElementById('btnGate').addEventListener('click',()=>{ gateOpen=!gateOpen; });
+document.getElementById('btnRab').addEventListener('click',()=>document.getElementById('rabModal').classList.add('open'));
+document.getElementById('btnCloseRab').addEventListener('click',()=>document.getElementById('rabModal').classList.remove('open'));
+document.getElementById('rabModal').addEventListener('click',e=>{ if(e.target.id==='rabModal') e.target.classList.remove('open'); });
+document.getElementById('hSlider').addEventListener('input',e=>{
+  const H=parseFloat(e.target.value);
+  document.getElementById('hVal').textContent=H.toFixed(1).replace('.',',')+' m';
+  buildFence(H);
+});
+
+buildFence(1.8);
+window.__pagarReady=true;
+
+/* ============ LOOP ============ */
+function animate(){
+  requestAnimationFrame(animate);
+  if(gateMesh){
+    const target=gateOpen?-(GATE.x1-GATE.x0-0.3):0;
+    gateX += (target-gateX)*0.06;
+    gateMesh.position.x=(GATE.x0+GATE.x1)/2 + gateX;
+  }
+  controls.update();
+  renderer.render(scene,camera);
+}
+animate();
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
