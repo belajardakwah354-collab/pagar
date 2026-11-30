@@ -445,6 +445,69 @@ function pose(w,t){
     w.armL.p.rotation.z=0.5; w.headG.rotation.x=0.12*s(t*2.4+ph);
   }
 }
+/* ================= EFEK GALI: TANAH BETERBANGAN + BEKAS GALIAN ================= */
+const dirtMatA=new THREE.MeshStandardMaterial({color:0x6e5136,roughness:1});
+const dirtMatB=new THREE.MeshStandardMaterial({color:0x543d28,roughness:1});
+const dirtPool=[];
+for(let i=0;i<70;i++){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.045,0.05), i%2?dirtMatA:dirtMatB);
+  m.visible=false; m.castShadow=true; scene.add(m);
+  dirtPool.push({m,vx:0,vy:0,vz:0,rx:0,rz:0,life:0});
+}
+let dirtIdx=0;
+function spawnDirt(x,y,z,n,spread=1){
+  for(let i=0;i<n;i++){
+    const d=dirtPool[dirtIdx]; dirtIdx=(dirtIdx+1)%dirtPool.length;
+    d.m.visible=true; d.m.position.set(x+(Math.random()-0.5)*0.15,y,z+(Math.random()-0.5)*0.15);
+    const s=0.6+Math.random()*0.9; d.m.scale.setScalar(s);
+    d.vx=(Math.random()-0.5)*1.1*spread; d.vz=(Math.random()-0.5)*1.1*spread-0.4;
+    d.vy=1.3+Math.random()*1.1; d.rx=(Math.random()-0.5)*9; d.rz=(Math.random()-0.5)*9;
+    d.life=0.85+Math.random()*0.3;
+  }
+}
+const patchPool=[], moundPool=[];
+for(let i=0;i<46;i++){
+  const p=box(0.52,0.035,0.42,dirtMatB,0,-1,0,scene); p.visible=false; patchPool.push(p);
+  const mo=new THREE.Mesh(new THREE.ConeGeometry(0.17,0.13,9),dirtMatA);
+  mo.visible=false; mo.castShadow=true; scene.add(mo); moundPool.push(mo);
+}
+let patchIdx=0;
+function spawnPatch(x,z){
+  const p=patchPool[patchIdx], mo=moundPool[patchIdx]; patchIdx=(patchIdx+1)%patchPool.length;
+  p.visible=true; p.position.set(x,0.012,z); p.rotation.y=Math.random()*0.8;
+  mo.visible=true; mo.position.set(x+0.42,0.06,z+0.3);
+  mo.scale.setScalar(0.7+Math.random()*0.6);
+}
+function resetDirt(){
+  dirtPool.forEach(d=>{ d.life=0; d.m.visible=false; });
+  patchPool.forEach(p=>p.visible=false); moundPool.forEach(m=>m.visible=false);
+  patchIdx=0;
+}
+const digPhase={};
+function updateDirt(dt,t){
+  workers.forEach((w,wi)=>{
+    if(w.action!=='dig'||!w.g.visible){ digPhase[wi]=null; return; }
+    const ph=(t*2.3+w.phase)%(Math.PI*2);
+    const prev=digPhase[wi];
+    if(prev!==null&&prev!==undefined&&prev<Math.PI*1.5&&ph>=Math.PI*1.5){
+      const fx=w.g.position.x+Math.sin(w.g.rotation.y)*0.55;
+      const fz=w.g.position.z+Math.cos(w.g.rotation.y)*0.55;
+      spawnDirt(fx,0.1,fz,7);
+      spawnPatch(fx,fz);
+    }
+    digPhase[wi]=ph;
+  });
+  dirtPool.forEach(d=>{
+    if(d.life<=0) return;
+    d.life-=dt;
+    if(d.life<=0){ d.m.visible=false; return; }
+    d.vy-=4.6*dt;
+    d.m.position.x+=d.vx*dt; d.m.position.y+=d.vy*dt; d.m.position.z+=d.vz*dt;
+    if(d.m.position.y<0.03){ d.m.position.y=0.03; d.vy=0; d.vx*=0.7; d.vz*=0.7; }
+    d.m.rotation.x+=d.rx*dt; d.m.rotation.z+=d.rz*dt;
+  });
+}
+
 /* ================= BAB-BAB (total 180 detik) ================= */
 const MIX=[
  {f:[0,0.13], d:'Bahan digelar di stasiun aduk: sak semen 50 kg dibuka, tumpukan pasir & split disiapkan, ember air penuh. Semua dekat bak adukan biar sekali angkut.',
@@ -466,7 +529,7 @@ const CH=[
  {dur:15, short:'Ukur & Gali', name:'Ukur & Gali Pondasi',
   d:'Tarik benang ukur, pasang patok, lalu gali pondasi menerus: lebar 50 cm, dalam 45 cm. Dinding galian dibuat tegak, dasar diratakan.',
   cam:[[5.2,3.0,6.0],[0,0.7,0]],
-  w1:{p:[-0.5,0.8],f:Math.PI,a:'dig',tool:'shovel'}, w2:{p:[1.7,1.0],f:Math.PI,a:'point',tool:null}},
+  w1:{p:[-0.5,0.8],f:Math.PI,a:'dig',tool:'shovel'}, w2:{p:[1.2,0.85],f:Math.PI,a:'dig',tool:'shovel'}},
  {dur:45, short:'Racik & Aduk', name:'Racik & Aduk Adukan — DETAIL',
   d:'', cam:[[4.3,1.6,3.95],[2.55,0.3,1.55]], mix:true},
  {dur:12, short:'Batu Pondasi', name:'Pasang Batu Pondasi',
@@ -527,6 +590,7 @@ function onChapter(idx){
   document.getElementById('stageTitle').textContent='Bab '+(idx+1)+'/12 — '+c.name;
   document.getElementById('stageDesc').textContent=c.mix?MIX[0].d:c.d;
   if(!c.mix){ setWorker(W1,c.w1); setWorker(W2,c.w2); }
+  if(idx===0) resetDirt();
   curSub=-1; camHold=false;
   [...chipsEl.children].forEach((ch,i)=>ch.classList.toggle('on',i===idx));
 }
@@ -644,6 +708,7 @@ function animate(){
     w.g.rotation.y+=da*k;
     pose(w,t);
   });
+  updateDirt(dt,t);
   controls.update(); renderer.render(scene,camera);
 }
 window.__prosesReady=true;
