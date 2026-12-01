@@ -19,10 +19,10 @@ app.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 setDefaultScene(scene);
 scene.background = new THREE.Color(0x9fc7e8);
-scene.fog = new THREE.Fog(0x9fc7e8, 70, 160);
+scene.fog = new THREE.Fog(0x9fc7e8, 90, 240);
 
 const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 400);
-camera.position.set(17,13,26);
+camera.position.set(30,24,46);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0,0.8,0);
 controls.enableDamping = true;
@@ -30,11 +30,11 @@ controls.maxPolarAngle = Math.PI*0.495;
 
 scene.add(new THREE.HemisphereLight(0xdff2ff, 0x5d7a4a, 0.95));
 const sun = new THREE.DirectionalLight(0xfff3d6, 1.6);
-sun.position.set(18,26,14);
+sun.position.set(30,42,22);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048,2048);
-sun.shadow.camera.left=-24; sun.shadow.camera.right=24;
-sun.shadow.camera.top=24; sun.shadow.camera.bottom=-24;
+sun.shadow.camera.left=-38; sun.shadow.camera.right=38;
+sun.shadow.camera.top=38; sun.shadow.camera.bottom=-38;
 sun.shadow.camera.far=80;
 scene.add(sun);
 
@@ -114,15 +114,15 @@ const envGroup = new THREE.Group(); scene.add(envGroup);
 { // tanah di luar kavling
   const g = new THREE.Mesh(new THREE.PlaneGeometry(220,220), M.grass);
   g.rotation.x = -Math.PI/2; g.position.y = -0.42; g.receiveShadow = true; envGroup.add(g);
-  // tanah kavling 8 x 25 (permukaan tanah asli, pondasi tertanam di bawahnya)
-  const soil = new THREE.Mesh(new THREE.PlaneGeometry(8,25), M.soil);
+  // tanah kavling ±40,2 x 27,6 m HASIL UKUR SATELIT (permukaan tanah asli, pondasi tertanam di bawahnya)
+  const soil = new THREE.Mesh(new THREE.PlaneGeometry(27.6,40.2), M.soil);
   soil.rotation.x = -Math.PI/2; soil.position.y = 0.001; soil.receiveShadow = true; envGroup.add(soil);
-  // jalan di depan (selatan, z > 14) + trotoar
-  const road = new THREE.Mesh(new THREE.PlaneGeometry(60,6), M.road);
-  road.rotation.x = -Math.PI/2; road.position.set(0,-0.40,17.6); road.receiveShadow = true; envGroup.add(road);
-  const walk = new THREE.Mesh(new THREE.PlaneGeometry(60,1.8), M.walk);
-  walk.rotation.x = -Math.PI/2; walk.position.set(0,-0.40,13.9); walk.receiveShadow = true; envGroup.add(walk);
-  for(let x=-27;x<=27;x+=4){ const s=box(2,0.02,0.18,new THREE.MeshStandardMaterial({color:0xf5f5f0}),x,0.02-0.40,17.6,envGroup,false); s.castShadow=false; }
+  // jalan desa di BARAT (x < -15) + trotoar, sejajar sisi panjang tanah
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(7,64), M.road);
+  road.rotation.x = -Math.PI/2; road.position.set(-20.6,-0.40,0); road.receiveShadow = true; envGroup.add(road);
+  const walk = new THREE.Mesh(new THREE.PlaneGeometry(1.8,64), M.walk);
+  walk.rotation.x = -Math.PI/2; walk.position.set(-16.7,-0.40,0); walk.receiveShadow = true; envGroup.add(walk);
+  for(let z=-26;z<=26;z+=4){ const s=box(0.18,0.02,2,new THREE.MeshStandardMaterial({color:0xf5f5f0}),-20.6,0.02-0.40,z,envGroup,false); s.castShadow=false; }
   // pohon di luar pagar
   function tree(x,z,s=1){
     const t=new THREE.Group();
@@ -133,7 +133,7 @@ const envGroup = new THREE.Group(); scene.add(envGroup);
       f.position.set(p[0]*s,p[1]*s,(p[2])*s); f.castShadow=true; t.add(f); });
     t.position.set(x,-0.4,z); envGroup.add(t);
   }
-  tree(-7,14.5,1.15); tree(7.5,15,0.95); tree(-6.5,-6,1.05); tree(6.8,-11,0.9);
+  tree(17.5,-12,1.05); tree(16.8,14,0.9); tree(-8,-24.5,1.15); tree(9,-25,0.95); tree(18,1,0.8);
   // orang skala 1,7 m di depan gerbang
   const p=new THREE.Group();
   const legL=box(0.13,0.8,0.15,M.pants,-0.11,0.4,0,p); const legR=box(0.13,0.8,0.15,M.pants,0.11,0.4,0,p);
@@ -141,26 +141,27 @@ const envGroup = new THREE.Group(); scene.add(envGroup);
   const head=new THREE.Mesh(new THREE.SphereGeometry(0.14,14,12),M.skin);
   head.position.y=1.57; head.castShadow=true; p.add(head);
   box(0.09,0.5,0.11,M.skin,-0.29,1.12,0,p); box(0.09,0.5,0.11,M.skin,0.29,1.12,0,p);
-  p.position.set(-1.6,0,14.6); envGroup.add(p);
-  const lb=makeLabel('orang 1,7 m',0.8); lb.position.set(-1.6,2.15,14.6); envGroup.add(lb);
-  // 2 KUBANGAN ASLI di dalam tanah (posisi & ukuran PERKIRAAN dari foto satelit —
-  // Semut belum ukur presisi; gampang digeser/diubah begitu ada ukuran asli)
+  p.position.set(-16.7,0,3.4); envGroup.add(p);
+  const lb=makeLabel('orang 1,7 m',0.8); lb.position.set(-16.7,2.15,3.4); envGroup.add(lb);
+  // 2 KUBANGAN ASLI — HASIL UKUR SATELIT 1 Des 2026 (titik X7QC+47X, skala 0,1478 m/px,
+  // garis merah dari Semut sendiri): barat ±39 x 13 m, timur ±40 x 10 m, dipisah pematang.
+  // Di model digambar sedikit lebih kecil (±0,6 m) supaya garis pagar + pematang tepi tetap terlihat.
   const pondWater=new THREE.MeshStandardMaterial({color:0x476b2a,roughness:.12,metalness:.05,transparent:true,opacity:.94});
   const pondDeep=new THREE.MeshStandardMaterial({color:0x2e2418,roughness:1});
   const pondRim=new THREE.MeshStandardMaterial({color:0x77613f,roughness:1});
-  function pond(cx,cz,w,d,label){
-    const g=new THREE.Group();
-    box(w+0.5,0.05,d+0.5,pondDeep,cx,0.012,cz,g,false);            // dasar gelap cekungan
-    box(w,0.055,d,pondWater,cx,0.03,cz,g,false);                    // air keruh hijau
-    box(w+0.55,0.09,0.28,pondRim,cx,0.045,cz-d/2-0.12,g);           // tepian tanah
-    box(w+0.55,0.09,0.28,pondRim,cx,0.045,cz+d/2+0.12,g);
-    box(0.28,0.09,d+0.5,pondRim,cx-w/2-0.12,0.045,cz,g);
-    box(0.28,0.09,d+0.5,pondRim,cx+w/2+0.12,0.045,cz,g);
-    const tg=makeLabel(label,0.72); tg.position.set(cx,0.65,cz); g.add(tg);
+  function pond(cx,cz,w,d,label,rotY=0){
+    const g=new THREE.Group(); g.position.set(cx,0,cz); g.rotation.y=rotY;
+    box(w+0.5,0.05,d+0.5,pondDeep,0,0.012,0,g,false);            // dasar gelap cekungan
+    box(w,0.055,d,pondWater,0,0.03,0,g,false);                    // air keruh hijau
+    box(w+0.55,0.09,0.28,pondRim,0,0.045,-d/2-0.12,g);           // tepian tanah (pematang)
+    box(w+0.55,0.09,0.28,pondRim,0,0.045,d/2+0.12,g);
+    box(0.28,0.09,d+0.5,pondRim,-w/2-0.12,0.045,0,g);
+    box(0.28,0.09,d+0.5,pondRim,w/2+0.12,0.045,0,g);
+    const tg=makeLabel(label,1.25); tg.position.set(0,0.85,0); g.add(tg);
     envGroup.add(g); return g;
   }
-  pond(0.5,-7.8,4.2,6.0,'KUBANGAN 1 ±6×4 m');
-  pond(-0.5,6.8,4.2,6.0,'KUBANGAN 2 ±6×4 m');
+  pond(-6.1,0.6,12.4,38,'KUBANGAN BARAT ±39×13 m',-0.05);
+  pond(7.7,0,9.4,39,'KUBANGAN TIMUR ±40×10 m',0.04);
 }
 
 /* ============ GARIS UKURAN ============ */
@@ -173,20 +174,22 @@ function dimLine(a,b,label,labelPos){
     s.position.set(...p); dimGroup.add(s); });
   const lb=makeLabel(label,0.95); lb.position.set(...labelPos); dimGroup.add(lb);
 }
-dimLine([-4,0.15,13.6],[4,0.15,13.6],'8 m',[0,0.75,13.6]);            // lebar depan
-dimLine([-5.1,0.15,-12.5],[-5.1,0.15,12.5],'25 m',[-5.1,0.75,0]);     // kedalaman sisi
-dimLine([4.7,0,12.5],[4.7,1.8,12.5],'1,8 m',[4.7,2.25,12.5]);         // tinggi (diupdate saat slider berubah)
+dimLine([-13.8,0.15,21.8],[13.8,0.15,21.8],'27,6 m',[0,0.75,21.8]);   // lebar (selatan)
+dimLine([15.2,0.15,-20.1],[15.2,0.15,20.1],'40,2 m',[15.2,0.75,0]);   // panjang (timur)
+dimLine([13.8,0,20.1],[13.8,1.8,20.1],'1,8 m',[13.8,2.25,21.4]);       // tinggi (diupdate saat slider berubah)
 const dimHeightLine = dimGroup.children[dimGroup.children.length-3];
 
 /* ============ BANGUN PAGAR ============ */
-// Sisi panel (gerbang menempati x 0,25..3,75 di sisi depan z=+12,5)
+// Lahan hasil ukur ±40,2 (z, utara-selatan) x 27,6 (x, timur-barat).
+// Gerbang geser 3,5 m di sisi BARAT (x=-13,8, menghadap jalan desa), celah z -1,75..1,75.
 const RUNS = [
-  {a:[-4,12.5],  b:[0.25,12.5]},   // depan kiri gerbang
-  {a:[-4,-12.5], b:[4,-12.5]},     // belakang
-  {a:[-4,-12.5], b:[-4,12.5]},     // kiri
-  {a:[4,-12.5],  b:[4,12.5]},      // kanan
+  {a:[-13.8,20.1],  b:[13.8,20.1]},    // selatan
+  {a:[-13.8,-20.1], b:[13.8,-20.1]},   // utara
+  {a:[13.8,-20.1],  b:[13.8,20.1]},    // timur
+  {a:[-13.8,-20.1], b:[-13.8,-1.75]},  // barat, utara gerbang
+  {a:[-13.8,1.75],  b:[-13.8,20.1]},   // barat, selatan gerbang
 ];
-const GATE = {x0:0.25, x1:3.75, z:12.5};
+const GATE = {z0:-1.75, z1:1.75, x:-13.8};
 let fenceGroup=null, gateMesh=null, gateOpen=false, gateX=0, stats=null;
 const layerGroups={};
 
@@ -218,18 +221,18 @@ function buildFence(H){
       }
     }
   });
-  // ambang cor di bawah gerbang + rel geser
-  box(GATE.x1-GATE.x0,0.12,0.4,M.corDark,(GATE.x0+GATE.x1)/2,0.06,GATE.z,layerGroups.cor);
-  const rail=box(GATE.x1-GATE.x0+2.6,0.05,0.08,M.steel,(GATE.x0+GATE.x1)/2-0.6,0.145,GATE.z,layerGroups.cor);
+  // ambang cor di bawah gerbang + rel geser (sepanjang sumbu z di sisi barat)
+  box(0.4,0.12,GATE.z1-GATE.z0,M.corDark,GATE.x,0.06,0,layerGroups.cor);
+  const rail=box(0.08,0.05,GATE.z1-GATE.z0+2.6,M.steel,GATE.x,0.145,0.6,layerGroups.cor);
 
   // kolom praktis 15x15
   colPos.forEach(([x,z])=>{ box(0.15,H,0.15,M.cor,x,H/2,z,layerGroups.cor); });
   // tiang gerbang 20x20 + lampu pagar
-  [GATE.x0,GATE.x1].forEach(x=>{
-    box(0.2,H+0.15,0.2,M.corDark,x,(H+0.15)/2,GATE.z,layerGroups.cor);
-    box(0.3,0.06,0.3,M.corDark,x,H+0.18,GATE.z,layerGroups.cor);
+  [GATE.z0,GATE.z1].forEach(z=>{
+    box(0.2,H+0.15,0.2,M.corDark,GATE.x,(H+0.15)/2,z,layerGroups.cor);
+    box(0.3,0.06,0.3,M.corDark,GATE.x,H+0.18,z,layerGroups.cor);
     const lamp=new THREE.Mesh(new THREE.SphereGeometry(0.075,10,8),M.lamp);
-    lamp.position.set(x,H+0.3,GATE.z); lamp.castShadow=true; layerGroups.cor.add(lamp);
+    lamp.position.set(GATE.x,H+0.3,z); lamp.castShadow=true; layerGroups.cor.add(lamp);
   });
 
   // panel geotekstil + kawat ram + topi
@@ -249,9 +252,9 @@ function buildFence(H){
     const cp=box(w+0.15,0.08,0.24,M.corDark,p.cx,H-0.04,p.cz,layerGroups.coping); cp.rotation.y=p.rotY;
   });
 
-  // gerbang geser rangka baja + kawat ram
+  // gerbang geser rangka baja + kawat ram (di sisi barat, menggeser sepanjang sumbu z)
   gateMesh=new THREE.Group();
-  const gw=GATE.x1-GATE.x0, gh=H-0.25;
+  const gw=GATE.z1-GATE.z0, gh=H-0.25;
   const frame=new THREE.Group();
   box(gw,0.06,0.05,M.steel,0,gh/2,0,frame); box(gw,0.06,0.05,M.steel,0,-gh/2,0,frame);
   box(0.06,gh,0.05,M.steel,-gw/2+0.03,0,0,frame); box(0.06,gh,0.05,M.steel,gw/2-0.03,0,0,frame);
@@ -260,14 +263,15 @@ function buildFence(H){
     new THREE.MeshStandardMaterial({map:texFabric,color:0x8fa8bd,roughness:.6,metalness:.3,side:THREE.DoubleSide,transparent:true,opacity:.92}));
   infill.castShadow=true; frame.add(infill);
   gateMesh.add(frame);
-  gateMesh.position.set((GATE.x0+GATE.x1)/2, 0.2+gh/2, GATE.z+0.09);
+  gateMesh.rotation.y=Math.PI/2; // rangka dibangun sepanjang x lokal -> putar jadi sepanjang z
+  gateMesh.position.set(GATE.x-0.09, 0.2+gh/2, 0);
   fenceGroup.add(gateMesh);
   gateX=0;
 
   /* ===== hitungan bahan ===== */
   const nKol=colPos.size;
   const panelArea=panels.reduce((s,p)=>s+(p.len-0.15)*panelH,0);
-  const volCorSloof=wallLen*0.15*0.2 + (GATE.x1-GATE.x0)*0.4*0.12;
+  const volCorSloof=wallLen*0.15*0.2 + (GATE.z1-GATE.z0)*0.4*0.12;
   const volCorKol=nKol*0.15*0.15*H + 2*0.2*0.2*(H+0.15);
   const volCor=volCorSloof+volCorKol;
   const volPanelMortar=panelArea*0.03*1.1;
@@ -320,7 +324,7 @@ function renderRab(){
   const cad=sub*0.05;
   rows+=`<tr><td colspan="3">Subtotal bahan</td><td class="r">${rp(sub)}</td></tr>`;
   rows+=`<tr><td colspan="3">Cadangan 5%</td><td class="r">${rp(cad)}</td></tr>`;
-  rows+=`<tr class="tot"><td colspan="3">TOTAL BAHAN (± per meter lari: ${rp((sub+cad)/66)})</td><td class="r">${rp(sub+cad)}</td></tr>`;
+  rows+=`<tr class="tot"><td colspan="3">TOTAL BAHAN (± per meter lari: ${rp((sub+cad)/(stats.wallLen+3.5))})</td><td class="r">${rp(sub+cad)}</td></tr>`;
   document.getElementById('rabTable').innerHTML =
     `<tr><th>Item</th><th class="r">Volume</th><th class="r">Harga satuan</th><th class="r">Jumlah</th></tr>`+rows;
 }
@@ -339,7 +343,7 @@ function applyLayers(){
 ['tFound','tCor','tPanel','tMesh','tCoping','tDim','tEnv'].forEach(id=>
   document.getElementById(id).addEventListener('change',applyLayers));
 
-const views={ sudut:[17,13,26], depan:[0,3,32], samping:[30,4,0], atas:[0,38,0.01] };
+const views={ sudut:[30,24,46], depan:[-40,3.5,0], samping:[0,4,54], atas:[0,64,0.01] };
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
   const v=views[b.dataset.view]; camera.position.set(...v); controls.target.set(0,0.8,0);
 }));
@@ -359,9 +363,9 @@ window.__pagarReady=true;
 
 /* ============ MODE PLAY: PROSES PEMBUATAN KELILING ============ */
 const PW1=makeWorker(scene,0xd9534f,0x2b3a67), PW2=makeWorker(scene,0x2e7d5b,0x4a3728);
-PW1.g.position.set(-2,0,14); PW2.g.position.set(2,0,14);
+PW1.g.position.set(-16.5,0,-3); PW2.g.position.set(-16.5,0,3);
 PW1.g.visible=false; PW2.g.visible=false;
-PW1.target.set(0,0,14); PW2.target.set(0,0,14);
+PW1.target.set(-15.5,0,0); PW2.target.set(-15.5,0,0);
 const pWorkers=[PW1,PW2];
 const setToolP=setTool;
 const PDUR=8, PSTAGES=[
@@ -370,7 +374,7 @@ const PDUR=8, PSTAGES=[
  {t:'Tahap 3 — Sloof & Kolom Cor', d:'Sloof dan kolom dicor 1 semen : 2 pasir : 3 split, air ±½ dari semen. Tulangannya besi Ø10 + begel Ø6.', a1:'hold', a2:'pour', tool1:null, tool2:'bucket'},
  {t:'Tahap 4 — Bentang Kawat Ram', d:'Kawat ram galvanis dibentangkan antar kolom dan diikat — ini tulangan panelnya.', a1:'staple', a2:'hold', tool1:'hammer', tool2:null},
  {t:'Tahap 5 — Tempel Panel Kain–Semen', d:'Kain geotekstil dicelup adonan 1 semen : 2 pasir, ditempel di kedua sisi kawat ram, ditekan rata.', a1:'press', a2:'hold', tool1:null, tool2:null},
- {t:'Tahap 6 — Balok Atas, Topi & Gerbang — Selesai! 🎉', d:'Topi pagar dipasang, gerbang geser terpasang. Pagar keliling 25 × 8 m jadi — tinggal plester luar + cat anti-UV.', a1:'thumbsup', a2:'thumbsup', tool1:null, tool2:null},
+ {t:'Tahap 6 — Balok Atas, Topi & Gerbang — Selesai! 🎉', d:'Topi pagar dipasang, gerbang geser terpasang. Pagar keliling tanah ±40 × 28 m jadi — tinggal plester luar + cat anti-UV.', a1:'thumbsup', a2:'thumbsup', tool1:null, tool2:null},
 ];
 const PTOTAL=PDUR*PSTAGES.length;
 let pActive=false, pT=0, pStage=-1;
@@ -393,15 +397,15 @@ function frontPos(group){
 function applyPStage(idx,p){
   const G=layerGroups;
   if(idx===0){ hideG(G.found); hideG(G.cor); hideG(G.mesh); hideG(G.panel); hideG(G.coping); if(gateMesh) gateMesh.visible=false;
-    PW1.target.set(-3+6*p,0,13.6); PW1.face=Math.PI;
-    PW2.target.set(-4.9,0,11-18*p); PW2.face=Math.PI/2; return; }
+    PW1.target.set(-15.3,0,-8+16*p); PW1.face=Math.PI/2;
+    PW2.target.set(-10+20*p,0,21.7); PW2.face=Math.PI; return; }
   if(idx===1){ revealG(G.found,easeF(p)); hideG(G.cor); hideG(G.mesh); hideG(G.panel); hideG(G.coping); }
   if(idx===2){ fullG(G.found); revealG(G.cor,easeF(p)); hideG(G.mesh); hideG(G.panel); hideG(G.coping); }
   if(idx===3){ fullG(G.found); fullG(G.cor); revealG(G.mesh,easeF(p)); hideG(G.panel); hideG(G.coping); }
   if(idx===4){ fullG(G.found); fullG(G.cor); fullG(G.mesh); revealG(G.panel,easeF(p)); hideG(G.coping); }
   if(idx===5){ fullG(G.found); fullG(G.cor); fullG(G.mesh); fullG(G.panel); revealG(G.coping,segF(p,0,0.6));
     if(gateMesh) gateMesh.visible=p>0.45;
-    PW1.target.set(-0.9,0,13.9); PW1.face=0; PW2.target.set(1.2,0,13.9); PW2.face=0; return; }
+    PW1.target.set(-15.2,0,-1.3); PW1.face=Math.PI/2; PW2.target.set(-15.2,0,1.5); PW2.face=Math.PI/2; return; }
   const grp=[null,G.found,G.cor,G.mesh,G.panel][idx];
   const f=frontPos(grp);
   if(f){
@@ -429,7 +433,7 @@ function startProses(){
   pWorkers.forEach(w=>w.g.visible=true);
   dirtP.reset();
   gateOpen=false;
-  camera.position.set(17,13,26); controls.target.set(0,0.8,0);
+  camera.position.set(30,24,46); controls.target.set(0,0.8,0);
 }
 function stopProses(){
   pActive=false; window.__prosesActive=false;
@@ -469,9 +473,9 @@ function animate(){
   requestAnimationFrame(animate);
   if(window.__prosesTick) window.__prosesTick();
   if(gateMesh && !window.__prosesActive){
-    const target=gateOpen?-(GATE.x1-GATE.x0-0.3):0;
+    const target=gateOpen?(GATE.z1-GATE.z0-0.3):0;
     gateX += (target-gateX)*0.06;
-    gateMesh.position.x=(GATE.x0+GATE.x1)/2 + gateX;
+    gateMesh.position.z = gateX; // geser ke selatan sepanjang sisi barat
   }
   controls.update();
   renderer.render(scene,camera);

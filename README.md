@@ -1,4 +1,4 @@
-# Pagar 3D — Tanah 25 × 8 m
+# Pagar 3D — Tanah ±40 × 28 m (2 Kubangan)
 
 ## Struktur file (dipecah biar ringkas & ringan)
 
@@ -15,7 +15,7 @@ Kode bersama (pekerja, helper 3D, material) hanya ditulis sekali di
 `common.js` / `worker.js` dan di-cache browser untuk semua halaman — halaman
 utama turun dari ±43 KB jadi ±7 KB, halaman proses dari ±39 KB jadi ±2,5 KB.
 
-Desain 3D interaktif (Three.js) pagar keliling untuk tanah **25 × 8 m**:
+Desain 3D interaktif (Three.js) pagar keliling untuk tanah **±40,2 × 27,6 m** (hasil ukur satelit 1 Des 2026; di dalam ada 2 kubangan asli ±39×13 m & ±40×10 m; gerbang di sisi barat):
 
 - Lebar depan 8 m menghadap jalan (selatan), kedalaman 25 m ke belakang
 - Keliling total 66 m: tembok ±62,3 m + gerbang geser besi 3,5 m
@@ -41,7 +41,7 @@ Desain 3D interaktif (Three.js) pagar keliling untuk tanah **25 × 8 m**:
 ## Tombol PLAY di halaman utama
 
 Di halaman utama ada tombol **▶ PLAY** besar: sekali klik, dua pekerja animasi
-membangun pagar keliling 25 × 8 m tahap demi tahap dari awal (gali pondasi →
+membangun pagar keliling tanah ±40 × 28 m tahap demi tahap dari awal (gali pondasi →
 pondasi batu → sloof + kolom cor → bentang kawat ram → tempel panel → topi +
 gerbang), mengikuti garis bangun keliling tanah. Tombol ⏹ di panel bawah
 mengembalikan tampilan ke pagar jadi.
@@ -51,7 +51,7 @@ mengembalikan tampilan ke pagar jadi.
 3D khusus rancangan kerangka: detail 1 bidang (pondasi, sloof, kolom, balok atas —
 semua dengan tulangan besi Ø10 + begel Ø6 yang terlihat lewat beton transparan/X-ray),
 kawat ram sebagai tulangan panel, slider "ledakkan" untuk memisahkan lapisan panel
-(kain–semen luar / kawat ram / kain–semen dalam), plus mode kerangka keliling 25 × 8 m.
+(kain–semen luar / kawat ram / kain–semen dalam), plus mode kerangka keliling (1 bidang contoh).
 Tinggi total pagar 1,8 m = sloof 0,20 + panel 1,35 + balok atas 0,15 + topi 0,10
 (pondasi 0,45 m tertanam). Kerangka versi ini DITAMBAH balok atas cor 12×15 dibanding
 desain awal, supaya ujung kolom terikat dan tidak goyang.
